@@ -299,7 +299,7 @@ test_that("Robustness check shows the maximum BF01 when BF01 is chosen", {
   # hypotheses: 7.307 (two-sided), 15.95 (greater) and 4.739 (less). One-sided BFs are sampled, so 1% tolerance.
   getMaxPoint <- function(results) {
     plotName <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_inferentialPlots"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO_robustnessPlot"]][["data"]]
-    testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+    testPlot <- jaspGraphs::materializeJaspPlotRecipe(results[["state"]][["figures"]][[plotName]][["obj"]])
     for (subplot in testPlot$subplots) for (layer in subplot$layers)
       if (is.data.frame(layer$data) && "label2" %in% names(layer$data))
         return(layer$data[1, ])

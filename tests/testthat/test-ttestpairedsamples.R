@@ -212,7 +212,7 @@ test_that("Descriptives plot and bar plot use only the complete pairs", {
   halfWidth <- qt(.975, 5) * sqrt(4 / 15) / sqrt(12)
   expect_length(results[["state"]][["figures"]], 2)
   for (figure in results[["state"]][["figures"]]) {
-    plot <- figure[["obj"]]
+    plot <- jaspGraphs::materializeJaspPlotRecipe(figure[["obj"]])
     isErrorBar <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], "GeomErrorbar"), logical(1))
     errorBars <- ggplot2::layer_data(plot, which(isErrorBar))
     errorBars <- errorBars[order(errorBars[["x"]]), ]
@@ -257,7 +257,7 @@ test_that("Descriptives plot and bar plot draw a single complete pair", {
   }
   expect_length(results[["state"]][["figures"]], 2)
   for (figure in results[["state"]][["figures"]]) {
-    plot <- figure[["obj"]]
+    plot <- jaspGraphs::materializeJaspPlotRecipe(figure[["obj"]])
     isMean <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], c("GeomPoint", "GeomBar")), logical(1))
     means <- ggplot2::layer_data(plot, which(isMean)[1])
     expect_equal(means[order(means[["x"]]), "y"], c(12, 14))
@@ -273,6 +273,8 @@ test_that("Paired plot helpers accept one observed value in a measure", {
 
   descriptives <- suppressWarnings(jaspTTests:::.ttestPairedDescriptivesPlotFill(dataset, options, pair))
   bar <- suppressWarnings(jaspTTests:::.ttestDescriptivesBarPlotFill(dataset, options, pair))
+  descriptives <- jaspGraphs::materializeJaspPlotRecipe(descriptives)
+  bar <- jaspGraphs::materializeJaspPlotRecipe(bar)
   expect_equal(descriptives$data$y[order(descriptives$data$x)], c(12, 14))
   expect_equal(bar$data$dependent, c(12, 14))
   expect_true(all(is.na(bar$data$ciLower) & is.na(bar$data$ciUpper)))
