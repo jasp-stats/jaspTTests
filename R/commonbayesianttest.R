@@ -185,7 +185,7 @@
       } else {
 
         errors[[var]] <- .hasErrors(dataset, message = 'short',
-                                    type = c('infinity','observations','variance'),
+                                    type = c('infinity','observations'),
                                     all.target = c(pair[[1L]],pair[[2L]]), observations.amount = "< 2")
       }
     }
@@ -711,7 +711,7 @@
       plot <- createJaspPlot(title = var, width = 530, height = 400)
       if (canDoDescriptives) {
         if (paired && isFALSE(errors[[var]]))
-          errors[[var]] <- .hasErrors(na.omit(dataset[unlist(pairs[[var]])]), message = 'short', type = c('observations', 'variance'),
+          errors[[var]] <- .hasErrors(na.omit(dataset[unlist(pairs[[var]])]), message = 'short', type = 'observations',
                                       all.target = unlist(pairs[[var]]), observations.amount = "< 2")
         if (isFALSE(errors[[var]])) {
 
@@ -786,7 +786,7 @@
       barPlot <- createJaspPlot(title = var, width = 530, height = 400)
       if (canDoDescriptives) {
         if (paired && isFALSE(errors[[var]]))
-          errors[[var]] <- .hasErrors(na.omit(dataset[unlist(pairs[[var]])]), message = 'short', type = c('observations', 'variance'),
+          errors[[var]] <- .hasErrors(na.omit(dataset[unlist(pairs[[var]])]), message = 'short', type = 'observations',
                                       all.target = unlist(pairs[[var]]), observations.amount = "< 2")
         if (isFALSE(errors[[var]])) {
 
@@ -1255,6 +1255,9 @@
     horizontalLineLineType = "dashed"
   ) + jaspGraphs::themeJaspRaw(axis.title.cex = jaspGraphs::getGraphOption("axis.title.cex"))
 
+  if (any(is.na(summaryStat[["ciLower"]]) & is.finite(summaryStat[["median"]])))
+    p <- p + ggplot2::labs(caption = gettext("Credible intervals are unavailable for measures with zero variance."))
+
   return(p)
 
 }
@@ -1288,7 +1291,7 @@
     summaryStat[["ciLower"]] <- summaryStat[["ciLowerSe"]]
     summaryStat[["ciUpper"]] <- summaryStat[["ciUpperSe"]]
   }
-  ciPos <- c(testValueOpt, summaryStat[["ciLower"]], summaryStat[["ciUpper"]])
+  ciPos <- c(testValueOpt, summaryStat[["ciLower"]], summaryStat[["ciUpper"]], summaryStat[["median"]])
   yBreaks <- jaspGraphs::getPrettyAxisBreaks(if (zeroFix) c(0, ciPos) else ciPos)
 
   if (hasGrouping && !paired) {
@@ -1304,7 +1307,7 @@
   p <- ggplot2::ggplot(summaryStat, ggplot2::aes(x = groupingVariable, y = median, group = 1)) +
     ggplot2::geom_hline(yintercept = 0, color = "#858585", size = 0.3) +
     ggplot2::geom_bar(stat = "identity", fill = "grey", col = "black", width = .6, position = pd2) +
-    ggplot2::geom_errorbar(ggplot2::aes(ymin = ciLower, ymax = ciUpper), colour = "black", width = .2, position = pd) +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = ciLower, ymax = ciUpper), colour = "black", width = .2, position = pd, na.rm = TRUE) +
     xlab +
     ylab +
     ggplot2::scale_y_continuous(breaks = yBreaks, limits = range(yBreaks), oob = scales::rescale_none) +
@@ -1314,6 +1317,9 @@
 
   if (!is.null(testValueOpt))
     p <- p + ggplot2::geom_hline(data = testValue, ggplot2::aes(yintercept = testValue), linetype = "dashed")
+
+  if (errorBarType == "ci" && any(is.na(summaryStat[["ciLower"]]) & is.finite(summaryStat[["median"]])))
+    p <- p + ggplot2::labs(caption = gettext("Credible intervals are unavailable for measures with zero variance."))
 
   return(p)
 

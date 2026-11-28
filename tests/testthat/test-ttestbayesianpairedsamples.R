@@ -152,6 +152,87 @@ test_that("Analysis handles errors", {
   expect_true(any(grepl("observations", notes, ignore.case=TRUE)), label = "Too few obs check")
 })
 
+test_that("Bayesian paired t-test runs when one measure is constant but the difference is not", {
+  # y has no variance, the difference x - y does; expected BF10 from
+  # BayesFactor::ttestBF(x - y, rscale = 0.707) = 4.530917
+  dataset <- data.frame(x = c(2, 4, 3, 3, 3, 4, 3), y = rep(4, 7))
+  options <- initTTestOptions("TTestBayesianPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
+  table <- getTtestTable(results)
+  expect_equal(table[["data"]][[1]][["BF"]], 4.530917, tolerance = 1e-5)
+  expect_length(table[["footnotes"]], 0)
+})
+
+test_that("Bayesian paired t-test still gives no Bayes factor when the difference is constant", {
+  # both measures are constant, so the difference x - y has no variance
+  dataset <- data.frame(x = rep(3, 7), y = rep(4, 7))
+  options <- initTTestOptions("TTestBayesianPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
+  table <- getTtestTable(results)
+  expect_true(is.nan(as.numeric(table[["data"]][[1]][["BF"]])))
+  expect_length(table[["footnotes"]], 1)
+})
+
+test_that("Bayesian signed-rank test reports empty pairs without interrupting other pairs", {
+  dataset <- data.frame(x = c(2, 3, 4, 5, NA, NA), y = c(NA, NA, NA, NA, 4, 4),
+                        w = c(3, NA, NA, NA, 6, 7), z = c(1, 5, 7, 6, 8, 9))
+  options <- initTTestOptions("TTestBayesianPairedSamples")
+  options$pairs <- list(c("x", "y"), c("x", "w"), c("x", "z"))
+  options$test <- "wilcoxon"
+  options$wilcoxonSamples <- 100L
+
+  set.seed(81)
+  results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
+  table <- getTtestTable(results)
+  expect_true(is.nan(as.numeric(table[["data"]][[1]][["BF"]])))
+  expect_match(paste(unlist(table[["footnotes"]]), collapse = " "), "No complete pairs are available", fixed = TRUE)
+  expect_true(is.finite(table[["data"]][[2]][["BF"]]))
+  expect_true(is.finite(table[["data"]][[3]][["BF"]]))
+})
+
+test_that("Bayesian descriptives show a constant mean without a credible interval", {
+  dataset <- data.frame(x = c(2, 4, 3, 3, 3, 4, 3), y = rep(30, 7))
+  options <- initTTestOptions("TTestBayesianPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  options$descriptives <- TRUE
+  options$descriptivesPlot <- TRUE
+  options$barPlot <- TRUE
+
+  results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
+  descriptives <- getDescriptivesTable(results)[["data"]][[2]]
+  expect_equal(descriptives[["mean"]], 30)
+  expect_equal(descriptives[["se"]], 0)
+  expect_identical(descriptives[["lowerCI"]], "")
+  expect_identical(descriptives[["upperCI"]], "")
+
+  getErrorBars <- function(plot) {
+    isErrorBar <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], "GeomErrorbar"), logical(1))
+    ggplot2::layer_data(plot, which(isErrorBar))
+  }
+  figures <- results[["state"]][["figures"]]
+  expect_length(figures, 2)
+  for (figure in figures) {
+    plot <- figure[["obj"]]
+    bars <- getErrorBars(plot)
+    constant <- bars[["x"]] == 2
+    expect_equal(bars[["y"]][constant], 30)
+    expect_true(all(is.na(bars[constant, c("ymin", "ymax")])))
+    expect_true(all(is.finite(unlist(bars[!constant, c("ymin", "ymax")]))))
+    expect_match(plot[["labels"]][["caption"]], "zero variance", fixed = TRUE)
+    expect_gte(max(ggplot2::ggplot_build(plot)[["layout"]][["panel_scales_y"]][[1]]$get_limits()), 30)
+  }
+
+  options$descriptivesPlot <- FALSE
+  options$barPlotErrorType <- "se"
+  results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
+  plot <- results[["state"]][["figures"]][[1]][["obj"]]
+  bars <- getErrorBars(plot)
+  expect_equal(unname(unlist(bars[bars[["x"]] == 2, c("ymin", "ymax")])), c(30, 30))
+  expect_null(plot[["labels"]][["caption"]])
+})
+
 test_that("Descriptives plot and bar plot use only the complete pairs", {
   # pre is missing in rows 6 and 7, so the plots use the 6 complete pairs, as the raincloud plot does.
   # With the Jeffreys prior the posterior of each mean is a t distribution with 5 df around the sample
@@ -195,7 +276,7 @@ test_that("Descriptives plot and bar plot show an error without complete pairs",
   }
 })
 
-test_that("Descriptives plot and bar plot check variance within the complete pairs", {
+test_that("Bayesian plots omit the credible interval for a measure constant within the complete pairs", {
   dataset <- data.frame(pre  = c(10, 10, 10, 12, NA),
                         post = c(12, 13, 14, NA, 15))
 
@@ -204,10 +285,15 @@ test_that("Descriptives plot and bar plot check variance within the complete pai
   options$descriptivesPlot <- TRUE
   options$barPlot <- TRUE
   results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
-  descriptives <- results[["results"]][["descriptivesContainer"]][["collection"]]
-  for (plots in c("descriptivesContainer_plots", "descriptivesContainer_barPlots")) {
-    plot <- descriptives[[plots]][["collection"]][[paste0(plots, "_pre - post")]]
-    expect_identical(plot[["status"]], "error")
-    expect_match(plot[["error"]][["errorMessage"]], "The variance in pre is equal to 0", fixed = TRUE)
+  figures <- results[["state"]][["figures"]]
+  expect_length(figures, 2)
+  for (figure in figures) {
+    plot <- figure[["obj"]]
+    isErrorBar <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], "GeomErrorbar"), logical(1))
+    errorBars <- ggplot2::layer_data(plot, which(isErrorBar))
+    pre <- errorBars[["x"]] == 1
+    expect_equal(errorBars[["y"]][pre], 10)
+    expect_true(all(is.na(errorBars[pre, c("ymin", "ymax")])))
+    expect_true(all(is.finite(unlist(errorBars[!pre, c("ymin", "ymax")]))))
   }
 })

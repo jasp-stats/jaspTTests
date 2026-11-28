@@ -169,7 +169,7 @@ TTestPairedSamplesInternal <- function(jaspResults, dataset = NULL, options, ...
 
     errors <- .hasErrors(dataset,
                          message = 'short',
-                         type = c('observations', 'variance', 'infinity'),
+                         type = c('observations', 'infinity'),
                          all.target = c(p1, p2),
                          observations.amount  = c('< 2'))
 
@@ -270,7 +270,12 @@ TTestPairedSamplesInternal <- function(jaspResults, dataset = NULL, options, ...
     confIntEffSize <- c(0,0)
 
 
-    if (optionsList$wantsConfidenceEffSize) {
+    if (optionsList$wantsConfidenceEffSize && !is.finite(d)) {
+
+      # d is undefined with "Correct for correlation" when one measure is constant
+      confIntEffSize <- c(NA, NA)
+
+    } else if (optionsList$wantsConfidenceEffSize) {
 
       ciEffSize  <- options$effectSizeCiLevel
       alphaLevel <- ifelse(direction == "two.sided", 1 - (ciEffSize + 1) / 2, 1 - ciEffSize)
@@ -336,21 +341,18 @@ TTestPairedSamplesInternal <- function(jaspResults, dataset = NULL, options, ...
     rowName <- paste(p1, p2, sep = "-")
 
     if (p1 != "" && p2 != "") {
-      errors <- .hasErrors(dataset,
-                           message = 'short',
-                           type = c('observations', 'variance', 'infinity'),
-                           all.target = c(p1, p2),
-                           observations.amount  = c('< 3', '> 5000'))
+      pairData <- na.omit(dataset[c(p1, p2)])
+      n <- nrow(pairData)
+      if (n < 3L || n > 5000L)
+        errors <- list(message = gettext("The Shapiro-Wilk test requires between 3 and 5000 complete pairs."))
+      else
+        errors <- .hasErrors(dataset, message = 'short', type = 'infinity', all.target = c(p1, p2))
 
       if (!identical(errors, FALSE)) {
         row[["W"]] <- NaN
         table$addFootnote(errors$message, colNames = "W", rowNames = rowName)
       } else {
-        c1   <- dataset[[ p1 ]]
-        c2   <- dataset[[ p2 ]]
-        data <- na.omit(c1 - c2)
-
-        r <- stats::shapiro.test(data)
+        r <- stats::shapiro.test(pairData[[p1]] - pairData[[p2]])
         row[["W"]] <- as.numeric(r$statistic)
         row[["p"]] <- r$p.value
       }

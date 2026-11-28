@@ -135,6 +135,68 @@ test_that("Analysis handles errors", {
   expect_identical(status, "validationError")
 })
 
+test_that("Paired t-test runs when one measure is constant but the difference is not", {
+  # y has no variance, the difference x - y does; expected values from
+  # t.test(x, y, paired = TRUE), wilcox.test(x, y, paired = TRUE) and shapiro.test(x - y)
+  dataset <- data.frame(x = c(2, 4, 3, 3, 3, 4, 3), y = rep(4, 7))
+  options <- initTTestOptions("TTestPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  options$wilcoxon <- TRUE
+  options$meanDifference <- TRUE
+  options$normalityTest <- TRUE
+  results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)
+  table <- results[["results"]][["ttest"]][["data"]]
+  expect_equal(table[[1]][["Statistic"]], -3.28633535, tolerance = 1e-6)
+  expect_equal(table[[1]][["df"]], 6)
+  expect_equal(table[[1]][["p"]], 0.01668998, tolerance = 1e-6)
+  expect_equal(table[[1]][["md"]], -6 / 7, tolerance = 1e-6)
+  expect_equal(table[[2]][["Statistic"]], 0)
+  expect_equal(table[[2]][["p"]], 0.04771488, tolerance = 1e-6)
+  normalTable <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
+  expect_equal(normalTable[[1]][["W"]], 0.8400438, tolerance = 1e-6)
+  expect_equal(normalTable[[1]][["p"]], 0.09945145, tolerance = 1e-6)
+})
+
+test_that("Paired t-test still stops when the difference is constant", {
+  # both measures are constant, so the difference x - y has no variance
+  dataset <- data.frame(x = rep(3, 7), y = rep(4, 7))
+  options <- initTTestOptions("TTestPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)
+  expect_identical(results[["status"]], "validationError")
+  expect_true(grepl("variance", results[["results"]][["errorMessage"]], ignore.case = TRUE))
+})
+
+test_that("Paired normality check requires three complete pairs", {
+  dataset <- data.frame(x = c(2, 4, 3, NA), y = c(4, 4, NA, 4))
+  options <- initTTestOptions("TTestPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  options$normalityTest <- TRUE
+
+  results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)[["results"]]
+  expect_equal(results[["ttest"]][["data"]][[1]][["t"]], -1)
+  normality <- results[["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  expect_match(paste(unlist(normality[["footnotes"]]), collapse = " "), "between 3 and 5000 complete pairs", fixed = TRUE)
+})
+
+test_that("Paired t-test with a constant measure keeps the t-test when the effect size is corrected for correlation", {
+  # the correlation with a constant measure is undefined, so the corrected d and its interval are empty;
+  # t and p as in t.test(x, y, paired = TRUE)
+  dataset <- data.frame(x = c(2, 4, 3, 3, 3, 4, 3), y = rep(4, 7))
+  options <- initTTestOptions("TTestPairedSamples")
+  options$pairs <- list(c("x", "y"))
+  options$effectSize <- TRUE
+  options$effectSizeCi <- TRUE
+  options$effectSizeCorrection <- TRUE
+  results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)
+  table <- results[["results"]][["ttest"]]
+  expect_equal(table[["data"]][[1]][["t"]], -3.28633535, tolerance = 1e-6)
+  expect_equal(table[["data"]][[1]][["p"]], 0.01668998, tolerance = 1e-6)
+  expect_identical(table[["data"]][[1]][["d"]], "")
+  expect_identical(table[["data"]][[1]][["lowerCIeffectSize"]], "")
+  expect_identical(table[["data"]][[1]][["upperCIeffectSize"]], "")
+})
+
 test_that("Descriptives plot and bar plot use only the complete pairs", {
   # pre is missing in rows 6 and 7, so the plots use the 6 complete pairs, as the raincloud plot does:
   # means 10.5 and 71 / 6 = 11.833. The within-subject 95% CI for two conditions (Cousineau-Morey) has
@@ -205,7 +267,6 @@ test_that("Descriptives plot and bar plot draw a single complete pair", {
 })
 
 test_that("Paired plot helpers accept one observed value in a measure", {
-  # The form requires two numeric levels per measure, so check the plot helpers directly.
   dataset <- data.frame(pre = c(12, NA, NA), post = c(14, 10, 13))
   pair <- c("pre", "post")
   options <- initTTestOptions("TTestPairedSamples")
