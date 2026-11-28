@@ -39,7 +39,8 @@ TTestIndependentSamples(
   raincloudPlotHorizontal = FALSE,
   student = FALSE,
   vovkSellke = FALSE,
-  welch = TRUE
+  welch = TRUE,
+  ...
 )
 }
 \arguments{
@@ -100,6 +101,9 @@ Defaults to \code{FALSE}.}
 
 \item{welch, }{Welch's t-test. Does not assume equal variances. Selected by default.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 The independent samples t-test allows the user to estimate the effect size and test the null hypothesis that the population means of two independent groups are equal.

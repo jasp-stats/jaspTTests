@@ -52,7 +52,8 @@ TTestBayesianIndependentSamples(
   test = "student",
   uniformDienesLowerBound = 0.707,
   uniformDienesUpperBound = 0.707,
-  wilcoxonSamples = 1000
+  wilcoxonSamples = 1000,
+  ...
 )
 }
 \arguments{
@@ -95,6 +96,9 @@ Defaults to \code{FALSE}.}
 
 \item{raincloudPlotHorizontal, }{Changes the orientation of the raincloud plot so that the x-axis represents the dependent variable.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 The Bayesian independent samples t-test allows the user to estimate the effect size and test the null hypothesis that the population means of two independent groups are equal.

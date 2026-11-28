@@ -49,7 +49,8 @@ TTestBayesianPairedSamples(
   test = "student",
   uniformDienesLowerBound = 0.707,
   uniformDienesUpperBound = 0.707,
-  wilcoxonSamples = 1000
+  wilcoxonSamples = 1000,
+  ...
 )
 }
 \arguments{
@@ -93,6 +94,9 @@ Defaults to \code{TRUE}.}
 
 \item{raincloudPlot, }{Displays the individual cases (colored dots), box plots, and densities for each group.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 The paired samples t-test allows you to estimate the effect size and test the null hypothesis that the population mean of the difference between paired (dependent) observations equals 0.

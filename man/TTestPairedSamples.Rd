@@ -35,7 +35,8 @@ TTestPairedSamples(
   raincloudPlot = FALSE,
   student = TRUE,
   vovkSellke = FALSE,
-  wilcoxon = FALSE
+  wilcoxon = FALSE,
+  ...
 )
 }
 \arguments{
@@ -94,6 +95,9 @@ Defaults to \code{FALSE}.}
 
 \item{wilcoxon, }{Non-parametric version of the paired samples t-test. Use when model residuals (i.e., group differences) are not normally distributed.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 The paired samples t-test allows the user to estimate the effect size and test the null hypothesis that the population mean of the difference between observations equals 0 in dependent groups.

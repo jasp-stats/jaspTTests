@@ -63,6 +63,8 @@
 #'    Defaults to \code{FALSE}.
 #' @param wilcoxon, Non-parametric version of the paired samples t-test. Use when model residuals (i.e., group differences) are not normally distributed.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 TTestPairedSamples <- function(
           data = NULL,
           version = "1",
@@ -94,9 +96,15 @@ TTestPairedSamples <- function(
           raincloudPlot = FALSE,
           student = TRUE,
           vovkSellke = FALSE,
-          wilcoxon = FALSE) {
+          wilcoxon = FALSE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to TTestPairedSamples must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("TTestPairedSamples has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

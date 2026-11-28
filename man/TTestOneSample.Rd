@@ -37,7 +37,8 @@ TTestOneSample(
   vovkSellke = FALSE,
   wilcoxon = FALSE,
   zTest = FALSE,
-  zTestSd = 1
+  zTestSd = 1,
+  ...
 )
 }
 \arguments{
@@ -97,6 +98,9 @@ Defaults to \code{FALSE}.}
 Defaults to \code{FALSE}.}
 
 \item{zTestSd, }{The standard deviation applied in the Z test. Set to 1 by default, which can be changed by the user.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 The one sample t-test allows the user to estimate the effect size and test the null hypothesis that the population mean equals a specific constant, i.e., the test value.
