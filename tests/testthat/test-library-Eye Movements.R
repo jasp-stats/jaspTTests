@@ -1,12 +1,12 @@
 context("Library: Eye Movements")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("TTestBayesianIndependentSamples results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Eye Movements.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Eye Movements.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
