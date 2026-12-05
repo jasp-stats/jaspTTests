@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.96.5\n"
-"POT-Creation-Date: 2026-04-25 03:36\n"
+"POT-Creation-Date: 2026-12-05 02:35\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,6 +78,9 @@ msgid "Bayes factor robustness check plot currently not supported for informed p
 msgstr ""
 
 msgid "Sequential analysis robustness check plot currently not supported for informed prior."
+msgstr ""
+
+msgid "Credible intervals are unavailable for measures with zero variance."
 msgstr ""
 
 msgid "Expected numeric or character rscale but got %s."
@@ -180,6 +183,9 @@ msgid "For all tests, the alternative hypothesis specifies that the population m
 msgstr ""
 
 msgid "For all tests, the alternative hypothesis specifies that the population mean differs from %s."
+msgstr ""
+
+msgid "No complete pairs are available."
 msgstr ""
 
 msgid "Bayesian Paired Samples T-Test"
@@ -405,6 +411,9 @@ msgid "For the Student t-test, effect size is given by Cohen's <em>d</em>. For t
 msgstr ""
 
 msgid "Cohen's d corrected for correlation between observations."
+msgstr ""
+
+msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
 msgstr ""
 
 msgid "For all tests, the alternative hypothesis specifies that Measure 1 is less than Measure 2."

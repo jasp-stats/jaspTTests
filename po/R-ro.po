@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.18.2\n"
-"POT-Creation-Date: 2026-04-11 03:28\n"
+"POT-Creation-Date: 2026-12-05 02:35\n"
 "PO-Revision-Date: 2024-01-11 18:06+0000\n"
 "Last-Translator: fiscuteancom <vladfiscutean@gmail.com>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/jasp/jaspttests-"
@@ -21,10 +21,10 @@ msgid "Descriptives"
 msgstr "Descriptive"
 
 msgid ""
-"Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-value,"
-"the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e <em>p</"
-"em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & Berger, "
-"2001)."
+"Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-"
+"value,the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e "
+"<em>p</em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & "
+"Berger, 2001)."
 msgstr ""
 
 msgid "Q-Q Plots"
@@ -89,6 +89,9 @@ msgstr ""
 msgid ""
 "Sequential analysis robustness check plot currently not supported for "
 "informed prior."
+msgstr ""
+
+msgid "Credible intervals are unavailable for measures with zero variance."
 msgstr ""
 
 msgid "Expected numeric or character rscale but got %s."
@@ -204,6 +207,9 @@ msgstr ""
 msgid ""
 "For all tests, the alternative hypothesis specifies that the population mean "
 "differs from %s."
+msgstr ""
+
+msgid "No complete pairs are available."
 msgstr ""
 
 msgid "Bayesian Paired Samples T-Test"
@@ -461,6 +467,9 @@ msgid ""
 msgstr ""
 
 msgid "Cohen's d corrected for correlation between observations."
+msgstr ""
+
+msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
 msgstr ""
 
 msgid ""

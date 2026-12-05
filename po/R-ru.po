@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.17.0\n"
-"POT-Creation-Date: 2026-04-11 03:28\n"
+"POT-Creation-Date: 2026-12-05 02:35\n"
 "PO-Revision-Date: 2025-04-10 05:00+0000\n"
 "Last-Translator: MikeWinny <winny63@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/jasp/jaspttests-"
@@ -21,10 +21,10 @@ msgid "Descriptives"
 msgstr "Описательные статистики"
 
 msgid ""
-"Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-value,"
-"the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e <em>p</"
-"em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & Berger, "
-"2001)."
+"Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-"
+"value,the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e "
+"<em>p</em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & "
+"Berger, 2001)."
 msgstr ""
 "Максимальный <em>p</em> коэффициент Вовка-Селлке: основанный на двустороннем "
 "<em>p</em>-значении, максимально возможные шансы в пользу H%1$s над H%2$s "
@@ -104,6 +104,9 @@ msgid ""
 msgstr ""
 "График проверки надежности последовательной проверки гипотез в настоящее "
 "время не поддерживается для информированного приора."
+
+msgid "Credible intervals are unavailable for measures with zero variance."
+msgstr ""
 
 #, fuzzy
 msgid "Expected numeric or character rscale but got %s."
@@ -245,6 +248,9 @@ msgid ""
 msgstr ""
 "Для всех критериев альтернативная гипотеза указывает, что среднее значение "
 "генеральной совокупности отличается от %s."
+
+msgid "No complete pairs are available."
+msgstr ""
 
 msgid "Bayesian Paired Samples T-Test"
 msgstr "Байесовский Т-критерий для зависимых групп"
@@ -539,6 +545,9 @@ msgstr ""
 "корреляцией."
 
 msgid "Cohen's d corrected for correlation between observations."
+msgstr ""
+
+msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
 msgstr ""
 
 #, fuzzy
