@@ -267,13 +267,14 @@ test_that("Analysis handles integer overflow", {
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", dat, options)
 
   table <- getTtestTable(results)[["data"]]
-  # ???: the error statistic differs between osx <-> windows. if anyone can figure out why i'd be interested (especially because the BF is the same)
-  # vandenman: The difference appears in integrate, for example:
-  # BayesFactor:::meta.bf.interval(-Inf, Inf, t = 0.158315759266202, N = 50000, df = 199998, rscale = 0.707)
+  # The numerical integration error can vary across platforms.
+  integrationError <- table[[1L]][["error"]]
+  expect_true(is.finite(integrationError) && integrationError >= 0)
+  table[[1L]][["error"]] <- NULL
   if (identical(.Platform$OS.type, "windows"))
-     jaspTools::expect_equal_tables(table, list(0.00511047754408505, 4.61848285988607, "dependent_var"))
+     jaspTools::expect_equal_tables(table, list(0.00511047754408505, "dependent_var"))
   else
-     jaspTools::expect_equal_tables(table, list(0.00511717623883834, 0.185588508623007, "dependent_var"))
+     jaspTools::expect_equal_tables(table, list(0.00511717623883834, "dependent_var"))
 })
 
 test_that("Robustness and sequential plots exclude rows without a group", {
