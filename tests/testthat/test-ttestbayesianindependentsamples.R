@@ -267,13 +267,14 @@ test_that("Analysis handles integer overflow", {
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", dat, options)
 
   table <- getTtestTable(results)[["data"]]
-  # ???: the error statistic differs between osx <-> windows. if anyone can figure out why i'd be interested (especially because the BF is the same)
-  # vandenman: The difference appears in integrate, for example:
-  # BayesFactor:::meta.bf.interval(-Inf, Inf, t = 0.158315759266202, N = 50000, df = 199998, rscale = 0.707)
+  # The numerical integration error can vary across platforms.
+  integrationError <- table[[1L]][["error"]]
+  expect_true(is.finite(integrationError) && integrationError >= 0)
+  table[[1L]][["error"]] <- NULL
   if (identical(.Platform$OS.type, "windows"))
-     jaspTools::expect_equal_tables(table, list(0.00511047754408505, 4.61848285988607, "dependent_var"))
+     jaspTools::expect_equal_tables(table, list(0.00511047754408505, "dependent_var"))
   else
-     jaspTools::expect_equal_tables(table, list(0.00511717623883834, 0.185588508623007, "dependent_var"))
+     jaspTools::expect_equal_tables(table, list(0.00511717623883834, "dependent_var"))
 })
 
 test_that("Robustness and sequential plots exclude rows without a group", {
@@ -299,7 +300,7 @@ test_that("Robustness check shows the maximum BF01 when BF01 is chosen", {
   # hypotheses: 7.307 (two-sided), 15.95 (greater) and 4.739 (less). One-sided BFs are sampled, so 1% tolerance.
   getMaxPoint <- function(results) {
     plotName <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_inferentialPlots"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO_robustnessPlot"]][["data"]]
-    testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+    testPlot <- jaspGraphs::materializeJaspPlotRecipe(results[["state"]][["figures"]][[plotName]][["obj"]])
     for (subplot in testPlot$subplots) for (layer in subplot$layers)
       if (is.data.frame(layer$data) && "label2" %in% names(layer$data))
         return(layer$data[1, ])

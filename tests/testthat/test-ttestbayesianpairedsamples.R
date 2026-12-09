@@ -214,7 +214,7 @@ test_that("Bayesian descriptives show a constant mean without a credible interva
   figures <- results[["state"]][["figures"]]
   expect_length(figures, 2)
   for (figure in figures) {
-    plot <- figure[["obj"]]
+    plot <- jaspGraphs::materializeJaspPlotRecipe(figure[["obj"]])
     bars <- getErrorBars(plot)
     constant <- bars[["x"]] == 2
     expect_equal(bars[["y"]][constant], 30)
@@ -227,7 +227,7 @@ test_that("Bayesian descriptives show a constant mean without a credible interva
   options$descriptivesPlot <- FALSE
   options$barPlotErrorType <- "se"
   results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", dataset, options)
-  plot <- results[["state"]][["figures"]][[1]][["obj"]]
+  plot <- jaspGraphs::materializeJaspPlotRecipe(results[["state"]][["figures"]][[1]][["obj"]])
   bars <- getErrorBars(plot)
   expect_equal(unname(unlist(bars[bars[["x"]] == 2, c("ymin", "ymax")])), c(30, 30))
   expect_null(plot[["labels"]][["caption"]])
@@ -248,7 +248,7 @@ test_that("Descriptives plot and bar plot use only the complete pairs", {
   halfWidth <- qt(.975, 5) * sqrt(c(1.1, 17 / 30)) / sqrt(6)
   expect_length(results[["state"]][["figures"]], 2)
   for (figure in results[["state"]][["figures"]]) {
-    plot <- figure[["obj"]]
+    plot <- jaspGraphs::materializeJaspPlotRecipe(figure[["obj"]])
     isErrorBar <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], "GeomErrorbar"), logical(1))
     errorBars <- ggplot2::layer_data(plot, which(isErrorBar))
     errorBars <- errorBars[order(errorBars[["x"]]), ]
@@ -288,7 +288,7 @@ test_that("Bayesian plots omit the credible interval for a measure constant with
   figures <- results[["state"]][["figures"]]
   expect_length(figures, 2)
   for (figure in figures) {
-    plot <- figure[["obj"]]
+    plot <- jaspGraphs::materializeJaspPlotRecipe(figure[["obj"]])
     isErrorBar <- vapply(plot[["layers"]], function(layer) inherits(layer[["geom"]], "GeomErrorbar"), logical(1))
     errorBars <- ggplot2::layer_data(plot, which(isErrorBar))
     pre <- errorBars[["x"]] == 1
