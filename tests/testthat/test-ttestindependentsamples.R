@@ -141,7 +141,10 @@ test_that("Analysis handles errors", {
   options$dependent <- c("drp", "g")
   options$group <- "group"
   options$normalityTest <- TRUE
-  results <- jaspTools::runAnalysis("TTestIndependentSamples", "Directed Reading Activities.csv", options)
+  dataset <- testthat::test_path("..", "..", "inst", "examples", "Directed Reading Activities.csv")
+  if (!file.exists(dataset))
+    dataset <- system.file("examples", "Directed Reading Activities.csv", package = "jaspTTests", mustWork = TRUE)
+  results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
   status <- results[["status"]]
   expect_identical(status, "complete", label = "Shapiro-Wilk fails gracefully")
   table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
