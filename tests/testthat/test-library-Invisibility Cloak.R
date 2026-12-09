@@ -6,7 +6,7 @@ context("Library: Invisibility Cloak")
 test_that("TTestIndependentSamples results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Invisibility Cloak.jasp")
+  jaspFile <- testExamplePath("Invisibility Cloak.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

@@ -6,7 +6,7 @@ context("Library: Directed Reading Activities")
 test_that("TTestIndependentSamples (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Directed Reading Activities.jasp")
+  jaspFile <- testExamplePath("Directed Reading Activities.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

@@ -6,7 +6,7 @@ context("Library: Stereograms")
 test_that("TTestBayesianIndependentSamples (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Stereograms.jasp")
+  jaspFile <- testExamplePath("Stereograms.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

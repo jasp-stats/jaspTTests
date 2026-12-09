@@ -6,7 +6,7 @@ context("Library: Eye Movements")
 test_that("TTestBayesianIndependentSamples results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Eye Movements.jasp")
+  jaspFile <- testExamplePath("Eye Movements.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

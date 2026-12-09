@@ -6,7 +6,7 @@ context("Library: Missing Data")
 test_that("TTestBayesianPairedSamples (analysis 1) results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Missing Data.jasp")
+  jaspFile <- testExamplePath("Missing Data.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspTTests::TTestBayesianPairedSamples(
           data = NULL,
@@ -26,7 +26,7 @@ test_that("TTestBayesianPairedSamples (analysis 1) results match", {
 test_that("TTestBayesianPairedSamples (analysis 2) results match", {
 
   # Run the R syntax of analysis 2 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Missing Data.jasp")
+  jaspFile <- testExamplePath("Missing Data.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspTTests::TTestBayesianPairedSamples(
           data = NULL,
@@ -46,7 +46,7 @@ test_that("TTestBayesianPairedSamples (analysis 2) results match", {
 test_that("TTestBayesianIndependentSamples (analysis 3) results match", {
 
   # Run the R syntax of analysis 3 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Missing Data.jasp")
+  jaspFile <- testExamplePath("Missing Data.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspTTests::TTestBayesianIndependentSamples(
           data = NULL,
@@ -80,7 +80,7 @@ test_that("TTestBayesianIndependentSamples (analysis 3) results match", {
 test_that("TTestBayesianIndependentSamples (analysis 4) results match", {
 
   # Run the R syntax of analysis 4 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Missing Data.jasp")
+  jaspFile <- testExamplePath("Missing Data.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspTTests::TTestBayesianIndependentSamples(
           data = NULL,

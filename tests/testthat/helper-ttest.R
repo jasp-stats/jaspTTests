@@ -3,6 +3,14 @@
 # renv.lock) still do it unless this option is FALSE, so set it to get the same results with both.
 options(jaspLegacyRngKind = FALSE)
 
+testExamplePath <- function(filename) {
+  path <- testthat::test_path("..", "..", "inst", "examples", filename)
+  if (file.exists(path))
+    return(path)
+
+  system.file("examples", filename, package = "jaspTTests", mustWork = TRUE)
+}
+
 initTTestOptions <- function(analysis = c("TTestIndependentSamples", "TTestPairedSamples", "TTestOneSample",
                                           "TTestBayesianIndependentSamples", "TTestBayesianPairedSamples", "TTestBayesianOneSample")) {
   options <- jaspTools::analysisOptions(analysis)
