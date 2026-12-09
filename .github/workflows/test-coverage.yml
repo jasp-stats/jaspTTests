@@ -7,7 +7,7 @@ on:
   pull_request:
     # Triggers when a PR is opened, updated, or marked ready for review
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['**.R', 'tests/**', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win']
+    paths: ['**.R', 'tests/**', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', '.github/workflows/test-coverage.yml']
 
 jobs:
   coverage:
@@ -15,7 +15,7 @@ jobs:
     # Run if it is a push (merge) OR if the PR is NOT a draft
     if: github.event_name == 'push' || github.event.pull_request.draft == false
 
-    uses: jasp-stats/jasp-actions/.github/workflows/coverage.yml@master
+    uses: vandenman/jasp-actions/.github/workflows/coverage.yml@fix_ci
     with:
       needs_JAGS: false
     secrets:
