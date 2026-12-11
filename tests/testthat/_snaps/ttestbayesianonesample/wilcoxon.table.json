@@ -1,0 +1,68 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Morey, R. D., & Rouder, J. N. (2015). BayesFactor (Version 0.9.11-3)[Computer software].",
+    "Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin & Review, 16, 225-237."
+  ],
+  "data": [
+    {
+      "BF": 0.04967157399678483,
+      "error": 351,
+      "rHat": 1.1310814690446487,
+      "variable": "contNormal"
+    },
+    {
+      "BF": 53.63333229043268,
+      "error": 3339,
+      "rHat": 1.0024313324278513,
+      "variable": "contExpon"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For all tests, the alternative hypothesis specifies that the population mean is greater than 1."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Result based on data augmentation algorithm with 5 chains of 100 iterations."
+    }
+  ],
+  "name": "ttestContainer_ttestTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BF",
+        "title": "BF₊₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "error",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "Rhat",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Wilcoxon Signed-Rank Test"
+}

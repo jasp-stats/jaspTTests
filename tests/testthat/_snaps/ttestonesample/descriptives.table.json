@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "N": 100,
+      "coefOfVariation": 0.7537829204907808,
+      "mean": 2.03296079621,
+      "sd": 1.5324111262104367,
+      "se": 0.15324111262104367,
+      "v": "contGamma"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

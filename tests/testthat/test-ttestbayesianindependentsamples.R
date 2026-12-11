@@ -19,8 +19,8 @@ test_that("Main table results match for Student test", {
   options$informativeCauchyLocation <- 1
   options$informativeCauchyScale <- 0.5
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.123678036469976, 0.021743789040271, "contNormal"))
+  table <- getTtestTable(results)
+  jaspTools::expect_snapshot_table(table, "student-test")
 })
 
 # Independent positive-half-space references; likelihood and prior df differ.
@@ -115,8 +115,8 @@ test_that("Main table results match for Wilcoxon test", {
   options$wilcoxonSamples <- 100
   options$alternative <- "greater"
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.332794753191522, 1290, 0.998523270960315, "contNormal"))
+  table <- getTtestTable(results)
+  jaspTools::expect_snapshot_table(table, "wilcoxon-test")
 })
 
 test_that("Inferential and descriptives plots match", {
@@ -142,15 +142,9 @@ test_that("Inferential and descriptives plots match", {
   testPlot <- results[["state"]][["figures"]][[1]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "descriptives")
 
-  table <- getDescriptivesTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table,
-     list(58, -9.20426328242848, 0, -0.362903138386961, -0.120135614827586,
-          1.10575982846952, 0.145193378675912, 0.122631908731789, "contNormal",
-          42, -3.50833504087324, 1, -0.541774532654284, -0.283499835571429,
-          0.994612407217046, 0.15347202634745, -0.0252251384885728, "contNormal"
-          ),
-    label = "Descriptives table"
-  )
+  snapshotTableNode <- getDescriptivesTable(results)
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptives-table")
 
   testPlot <- results[["state"]][["figures"]][[2]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "prior-posterior")

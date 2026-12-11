@@ -13,12 +13,9 @@ test_that("Main table results match R, SPSS, SAS and MiniTab", {
   options$meanDifferenceCi <- TRUE
   results <- jaspTools::runAnalysis("TTestPairedSamples", "Pairedsamplettest.csv", options)
 
-  resultTable <- results$results$ttest$data
+  resultTable <- results$results$ttest
 
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("FALSE", 7, -1.10992653616265, 3.875, 0.108643283879839, 2.10812628382918,
-               "-", 1.83812517766321, 8.85992653616265, "Husband", "Wife"))
+  jaspTools::expect_snapshot_table(resultTable, "paired-samples-t-test")
 })
 
 
@@ -32,10 +29,7 @@ test_that("Wilcoxon results match R, SPSS, SAS and MiniTab", {
   results <- jaspTools::runAnalysis("TTestPairedSamples", "Wilcoxon.csv", options)
 
   # Main Table
-  resultTable <- results$results$ttest$data
+  resultTable <- results$results$ttest
 
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("FALSE", 15, "", 0.220971735391012, "-", "Control", "Treatment.",
-               -1.27411797859406))
+  jaspTools::expect_snapshot_table(resultTable, "wilcoxon-results-match-r-spss-sas-and-mini-tab")
 })

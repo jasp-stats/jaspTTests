@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": false,
+      "df": 7,
+      "lowerCIlocationParameter": -1.1099265361626511,
+      "md": 3.875,
+      "p": 0.1086432838798386,
+      "sed": 2.10812628382918,
+      "sep": "-",
+      "t": 1.8381251776632126,
+      "upperCIlocationParameter": 8.85992653616265,
+      "v1": "Husband",
+      "v2": "Wife"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Student's t-test."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v1",
+        "title": "Measure 1",
+        "type": "string"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "v2",
+        "title": "Measure 2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "t",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Mean Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIlocationParameter",
+        "overTitle": "95% CI for Mean Difference",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIlocationParameter",
+        "overTitle": "95% CI for Mean Difference",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Paired Samples T-Test"
+}

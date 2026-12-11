@@ -16,17 +16,8 @@ test_that("Main table results match", {
   options$vovkSellke <- TRUE
   options$effectSizeCi <- TRUE
   results <- jaspTools::runAnalysis("TTestIndependentSamples", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("TRUE", 0.760172707980336, 1, 0.15401876311258, 98, 0.203114256560352,
-                                      -0.244064746209808, 0.163364220743842, 0.448976320466698, 0.214904085649005,
-                                      "Student", 0.551319670653115, "contNormal", "FALSE", 0.773250564688269,
-                                      1, 0.155340050635411, 93.4114683704755, 0.20312293061516, -0.242805192811962,
-                                      0.163364220743842, 0.441326472332004, 0.211269449004155, "Welch",
-                                      0.552657418835939, "contNormal", "FALSE", 1290, 1, 0.0591133004926108,
-                                      "", 0.117021894944905, -0.169577908162339, 0.0932984248674163,
-                                      0.617539087467476, "", "Mann-Whitney", 0.281763520076616, "contNormal"
-                                 ))
+  table <- results[["results"]][["ttest"]]
+  jaspTools::expect_snapshot_table(table, "independent-samples-t-test")
 })
 
 test_that("Normality table matches", {
@@ -35,10 +26,8 @@ test_that("Normality table matches", {
   options$group <- "contBinom"
   options$normalityTest <- TRUE
   results <- jaspTools::runAnalysis("TTestIndependentSamples", "test.csv", options)
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.964360649586635, "contNormal", 0.00832783872090823)
-  )
+  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  jaspTools::expect_snapshot_table(table, "normality")
 })
 
 test_that("Equality of variances table matches", {
@@ -47,8 +36,8 @@ test_that("Equality of variances table matches", {
   options$group <- "contBinom"
   options$equalityOfVariancesTest<- TRUE
   results <- jaspTools::runAnalysis("TTestIndependentSamples", "test.csv", options)
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(1, 98, 0.575606965634445, 0.449860273665838, "contNormal"))
+  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]]
+  jaspTools::expect_snapshot_table(table, "equality-of-variances")
 })
 
 test_that("Descriptives table matches", {
@@ -57,12 +46,8 @@ test_that("Descriptives table matches", {
   options$group <- "contBinom"
   options$descriptives <- TRUE
   results <- jaspTools::runAnalysis("TTestIndependentSamples", "test.csv", options)
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("TRUE", 58, -9.20426328242848, 0, -0.120135614827586, 1.10575982846952,
-                                      0.145193378675912, "contNormal", "FALSE", 42, -3.50833504087324,
-                                      1, -0.283499835571429, 0.994612407217046, 0.15347202634745,
-                                      "contNormal"))
+  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Descriptives plot matches", {
@@ -145,8 +130,9 @@ test_that("Analysis handles errors", {
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
   status <- results[["status"]]
   expect_identical(status, "complete", label = "Shapiro-Wilk fails gracefully")
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0.973383660123721, "drp", 0.396069316406016, 1, "NaN", "g"))
+  snapshotTableNode <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-handles-errors")
   footnote <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]$footnotes[[2]]
   expect_identical(footnote$cols[[1]], "W")
   expect_identical(footnote$rows[[1]], "g")
@@ -187,11 +173,9 @@ test_that("Mann-Whitney ranks in the descriptives table exclude rows without a g
   options$mannWhitneyU <- TRUE
   options$descriptives <- TRUE
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("TRUE", 4, 0.37848472717566, "a", 5.5, 2.5, 2.08166599946613,
-                                      1.04083299973307, 10, "y", "FALSE", 4, 0.112260386846592, "b",
-                                      11.5, 6.5, 1.29099444873581, 0.645497224367903, 26, "y"))
+  snapshotTableNode <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "mann-whitney-ranks-in-the-descriptives-table-exclude-rows-without-a-group")
 })
 
 
@@ -224,9 +208,10 @@ test_that("Analysis works with unicode", {
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
 
 
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]][["data"]]
+  snapshotTableNode <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]]
+  table <- snapshotTableNode[["data"]]
 
-  jaspTools::expect_equal_tables(table, list(1, 22, 0.269754768392371, 0.60868258906419, "Mischief"), label = "Test of Equality of Variances (Brown-Forsythe) table results match")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "test-of-equality-of-variances-brown-forsythe-table-results-match")
 
 
   # NOTE: these results are bogus and this test should be updated, once .hasErrors handles unicode properly so that the shapiro wilk test actually runs
@@ -239,16 +224,9 @@ test_that("Analysis works with unicode", {
   #   label = "Test of Normality (Shapiro-Wilk) table results match"
   # )
 
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list("TRUE", -1.71345938396515, -0.699516864283035, 22, 0.432498740047123,
-         -1.25, 0.100686344874811, 0.72951831347607, "Student", "Mischief",
-         "FALSE", -1.71345938396515, -0.699516864283035, 21.5414052230847,
-         0.432498740047123, -1.25, 0.100984669515183, 0.72951831347607,
-         "Welch", "Mischief"),
-    label = "Independent Samples T-Test table results match"
-  )
+  snapshotTableNode <- results[["results"]][["ttest"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "independent-samples-t-test-table-results-match")
 
   plotName <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_plots"]][["collection"]][["ttestDescriptives_plots_Mischief"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -258,13 +236,8 @@ test_that("Analysis works with unicode", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "mischief-raincloud-plot")
 
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("TRUE", 12, 0.51010001000002, "<unicode><unicode><unicode>", 3.75,
-         1.91287503750007, 0.552199458913392, "Mischief", "FALSE", 12,
-         0.330289129537908, "<unicode><unicode>", 5, 1.65144564768954,
-         0.476731294622796, "Mischief"),
-    label = "Group Descriptives table results match"
-  )
+  snapshotTableNode <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "group-descriptives-table-results-match")
 
 })

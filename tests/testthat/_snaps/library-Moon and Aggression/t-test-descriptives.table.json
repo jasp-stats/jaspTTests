@@ -1,0 +1,64 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "N": 15,
+      "coefOfVariation": 0.49595363275689014,
+      "mean": 3.022,
+      "sd": 1.498771878191322,
+      "se": 0.38698123493326675,
+      "v": "Moon"
+    },
+    {
+      "N": 15,
+      "coefOfVariation": 0.75491934246972,
+      "mean": 0.5893333333333334,
+      "sd": 0.44489913249548835,
+      "se": 0.11487246205981022,
+      "v": "Other"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

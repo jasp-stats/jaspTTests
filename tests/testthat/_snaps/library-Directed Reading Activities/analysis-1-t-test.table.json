@@ -1,0 +1,114 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": -2.2665515995859433,
+      "VovkSellkeMPR": 6.051937308545257,
+      "d": -0.684098098673145,
+      "df": 42,
+      "effectSizeSe": 0.3182310617707641,
+      "md": -9.954451345755693,
+      "p": 0.01431474141612286,
+      "sed": 4.3918926653045025,
+      "test": "Student",
+      "v": "drp"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": -2.310889197854228,
+      "VovkSellkeMPR": 6.443371835239158,
+      "d": -0.6908475708680588,
+      "df": 37.8554006594391,
+      "effectSizeSe": 0.31854787902532383,
+      "md": -9.954451345755693,
+      "p": 0.013191206412212376,
+      "sed": 4.307628143746087,
+      "test": "Welch",
+      "v": "drp"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For all tests, the alternative hypothesis specifies that group <em> Control <\/em> is less than group <em> Treat <\/em>."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value,the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": " ",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "VovkSellkeMPR",
+        "title": "VS-MPR*",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Mean Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Cohen's d",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Cohen's d",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Independent Samples T-Test"
+}

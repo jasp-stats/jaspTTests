@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "N": 48,
+      "coefOfVariation": 0.7740756029811822,
+      "group": "clock",
+      "lowerCI": 0.4966329197823811,
+      "mean": 0.64062500000125,
+      "sd": 0.4958921831607874,
+      "se": 0.07157587135922797,
+      "upperCI": 0.7846170802201189,
+      "variable": "mean_NEO"
+    },
+    {
+      "N": 54,
+      "coefOfVariation": 0.6633962453166468,
+      "group": "counter",
+      "lowerCI": 0.5838651060903377,
+      "mean": 0.7129629629696296,
+      "sd": 0.47297695268388373,
+      "se": 0.06436401078733432,
+      "upperCI": 0.8420608198489214,
+      "variable": "mean_NEO"
+    }
+  ],
+  "footnotes": [],
+  "name": "descriptivesContainer_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

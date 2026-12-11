@@ -1,0 +1,134 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "N": 4,
+      "coefOfVariation": 0.11892332079441523,
+      "group": "0",
+      "lowerCI": 2.2887268242901566,
+      "mean": 2.8229175,
+      "sd": 0.33571072342866864,
+      "se": 0.16785536171433432,
+      "upperCI": 3.3571081757098433,
+      "variable": "varA"
+    },
+    {
+      "N": 4,
+      "coefOfVariation": 0.06754142627293036,
+      "group": "1",
+      "lowerCI": 2.3521777754169615,
+      "mean": 2.635415,
+      "sd": 0.17799968792107476,
+      "se": 0.08899984396053738,
+      "upperCI": 2.9186522245830386,
+      "variable": "varA"
+    },
+    {
+      "N": 4,
+      "coefOfVariation": 0.18058625186958457,
+      "group": "0",
+      "lowerCI": 2.5759212844272854,
+      "mean": 3.6145825,
+      "sd": 0.6527439057483927,
+      "se": 0.32637195287419635,
+      "upperCI": 4.653243715572715,
+      "variable": "varB"
+    },
+    {
+      "N": 4,
+      "coefOfVariation": 0.034158372931251416,
+      "group": "1",
+      "lowerCI": 3.275286517621588,
+      "mean": 3.4635425,
+      "sd": 0.11830897637823885,
+      "se": 0.05915448818911943,
+      "upperCI": 3.6517984823784118,
+      "variable": "varB"
+    },
+    {
+      "N": 4,
+      "coefOfVariation": 0.07054647179124651,
+      "group": "0",
+      "lowerCI": 3.685064260720157,
+      "mean": 4.15104,
+      "sd": 0.29284122626433595,
+      "se": 0.14642061313216798,
+      "upperCI": 4.617015739279843,
+      "variable": "varC"
+    },
+    {
+      "N": 4,
+      "coefOfVariation": 0.12630126492328309,
+      "group": "1",
+      "lowerCI": 2.759136395764874,
+      "mean": 3.4531225,
+      "sd": 0.43613373968504965,
+      "se": 0.21806686984252482,
+      "upperCI": 4.147108604235126,
+      "variable": "varC"
+    }
+  ],
+  "footnotes": [],
+  "name": "descriptivesContainer_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

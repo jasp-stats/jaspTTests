@@ -14,20 +14,17 @@ test_that("TTestBayesianIndependentSamples (analysis 1) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", dataset, opts)
 
-  table <- results[["results"]][["descriptivesContainer"]][["collection"]][["descriptivesContainer_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(48, 0.77407560299628, "clock", 0.496632919778604, 0.640625, 0.495892183169492,
-     0.0715758713604844, 0.784617080221396, "mean_NEO", 54, 0.663396245313462,
-     "counter", 0.583865106085498, 0.712962962962963, 0.472976952677191,
-     0.0643640107864235, 0.842060819840428, "mean_NEO"))
+  snapshotTableNode <- results[["results"]][["descriptivesContainer"]][["collection"]][["descriptivesContainer_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-descriptives")
 
   plotName <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_inferentialPlots"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO_priorAndPosteriorPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_prior-and-posterior")
 
-  table <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_ttestTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(7.74885083455646, 0.00163909954014538, "mean_NEO"))
+  snapshotTableNode <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_ttestTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-t-test")
 
 })
 
@@ -42,25 +39,21 @@ test_that("TTestIndependentSamples (analysis 2) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, opts)
 
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(1, 100, 0.271093100039441, 0.603750408751182, "mean_NEO"))
+  snapshotTableNode <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_equalityVariance"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-assumption-checks-equality-variance")
 
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.984216146448692, "mean_NEO", 0.266049143000539))
+  snapshotTableNode <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-assumption-checks-t-test-normal")
 
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("FALSE", 100, 0.773571517332578, -0.753605326123022, "mean_NEO"
-    ))
+  snapshotTableNode <- results[["results"]][["ttest"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-t-test")
 
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("TRUE", 48, 0.77407560299628, "clock", 0.640625, 0.495892183169492,
-     0.0715758713604844, "mean_NEO", "FALSE", 54, 0.663396245313462,
-     "counter", 0.712962962962963, 0.472976952677191, 0.0643640107864235,
-     "mean_NEO"))
+  snapshotTableNode <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-t-test-descriptives")
 
 })
 

@@ -1,0 +1,80 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Morey, R. D., & Rouder, J. N. (2015). BayesFactor (Version 0.9.11-3)[Computer software].",
+    "Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin & Review, 16, 225-237."
+  ],
+  "data": [
+    {
+      "BF": 9.922660534487617,
+      "error": 6.197962501108512e-05,
+      "separator": "-",
+      "variable1": "varA",
+      "variable2": "varB"
+    },
+    {
+      "BF": 0.5865573880487431,
+      "error": 0.012948361804448676,
+      "separator": "-",
+      "variable1": "varB",
+      "variable2": "varC"
+    },
+    {
+      "BF": 0.8219296767926603,
+      "error": 0.018561258841802986,
+      "separator": "-",
+      "variable1": "varC",
+      "variable2": "varD"
+    },
+    {
+      "BF": 0.977060962735377,
+      "error": 0.021473089223076856,
+      "separator": "-",
+      "variable1": "varD",
+      "variable2": "varE"
+    },
+    {
+      "BF": 0.7848534195787408,
+      "error": 0.017789942113049198,
+      "separator": "-",
+      "variable1": "varE",
+      "variable2": "varF"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestContainer_ttestTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable1",
+        "title": "Measure 1",
+        "type": "string"
+      },
+      {
+        "name": "separator",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "variable2",
+        "title": "Measure 2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BF",
+        "title": "BF₁₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "error",
+        "title": "error %",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Paired Samples T-Test"
+}

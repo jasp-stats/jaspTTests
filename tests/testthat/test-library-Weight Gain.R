@@ -14,14 +14,13 @@ test_that("TTestOneSample (analysis 2) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("TTestOneSample", dataset, opts)
 
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.938014342779832, 0.325399425988806, "Difference"))
+  snapshotTableNode <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-assumption-checks-t-test-normal")
 
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("FALSE", 15, -7.63778185966003, -5.59125, 3.35479468996568e-05,
-     -5.82325030287623, -3.54471814033998, "Difference"))
+  snapshotTableNode <- results[["results"]][["ttest"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-t-test")
 
 })
 

@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "N": 23,
+      "coefOfVariation": 0.4130061406105634,
+      "group": "Control",
+      "mean": 41.52173913043478,
+      "sd": 17.14873322969948,
+      "se": 3.5757580612118747,
+      "variable": "drp"
+    },
+    {
+      ".isNewGroup": false,
+      "N": 21,
+      "coefOfVariation": 0.213833944302951,
+      "group": "Treat",
+      "mean": 51.476190476190474,
+      "sd": 11.00735684721381,
+      "se": 2.4020021882737024,
+      "variable": "drp"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Descriptives"
+}

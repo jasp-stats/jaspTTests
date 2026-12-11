@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "N": 4,
+      "coefOfVariation": 0.37848472717566045,
+      "group": "a",
+      "mean": 5.5,
+      "meanRank": 2.5,
+      "sd": 2.0816659994661326,
+      "se": 1.0408329997330663,
+      "sumRank": 10,
+      "variable": "y"
+    },
+    {
+      ".isNewGroup": false,
+      "N": 4,
+      "coefOfVariation": 0.11226038684659179,
+      "group": "b",
+      "mean": 11.5,
+      "meanRank": 6.5,
+      "sd": 1.2909944487358056,
+      "se": 0.6454972243679028,
+      "sumRank": 26,
+      "variable": "y"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "meanRank",
+        "title": "Mean Rank",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sumRank",
+        "title": "Sum Rank",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Descriptives"
+}

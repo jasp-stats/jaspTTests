@@ -1,0 +1,99 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": -1.7134593839651469,
+      "d": -0.6995168642830351,
+      "df": 22,
+      "effectSizeSe": 0.43249874004712285,
+      "md": -1.25,
+      "p": 0.10068634487481126,
+      "sed": 0.7295183134760701,
+      "test": "Student",
+      "v": "Mischief"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": -1.7134593839651469,
+      "d": -0.6995168642830351,
+      "df": 21.541405223084737,
+      "effectSizeSe": 0.43249874004712285,
+      "md": -1.25,
+      "p": 0.10098466951518294,
+      "sed": 0.7295183134760701,
+      "test": "Welch",
+      "v": "Mischief"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1: <em> 未选中 <\/em>, Group 2: <em> 选中 <\/em>."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": " ",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Mean Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Cohen's d",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Cohen's d",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Independent Samples T-Test"
+}
