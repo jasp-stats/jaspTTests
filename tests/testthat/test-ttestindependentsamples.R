@@ -150,15 +150,7 @@ test_that("Shapiro-Wilk does not crash for large sample sizes", {
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
 
   normalTable <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
-  jaspTools::expect_equal_tables(
-    normalTable, 
-    list("FALSE", 1, "NaN", "variable", 0, "<em>Note.</em>", "Significant results suggest a deviation from normality.",
-    "W", 5, "variable", 0, "Number of observations is < 3 or > 5000 in variable",
-    "AssumptionChecks_ttestNormalTable", "FALSE", "dep", "Residuals",
-    "string", "sf:4;dp:3", "W", "W", "number", "dp:3;p:.001", "p",
-    "p", "pvalue", "complete", "Test of Normality (Shapiro-Wilk)"
-    )
-  )
+  jaspTools::expect_snapshot_table(normalTable, "shapiro-wilk-sample-size-limit")
 })
 
 test_that("Mann-Whitney ranks in the descriptives table exclude rows without a group", {
