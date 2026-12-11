@@ -24,7 +24,9 @@ test_that("TTestBayesianIndependentSamples (analysis 1) results match", {
 
   snapshotTableNode <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_ttestTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-t-test")
+  # The reported integration error differed by 1.9e-7 relative across Windows and Linux.
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-t-test",
+                                  columns = list(error = list(rtol = 5e-7)))
 
 })
 

@@ -365,7 +365,12 @@ for (hypo in hypotheses) {
     })
 
     test_that(sprintf("%s-%s Bayesian Independent Samples T-Test table results match", hypo, bftype), {
-      jaspTools::expect_snapshot_table(getTtestTable(results), sprintf("%s-%s-bayesian-independent-samples", tolower(hypo), tolower(bftype)))
+      # The reported integration error differed by up to 3.7e-7 relative across Windows and Linux.
+      errorTolerance <- if (hypo %in% c("twoSided", "greater")) list(error = list(rtol = 5e-7))
+      jaspTools::expect_snapshot_table(
+        getTtestTable(results), sprintf("%s-%s-bayesian-independent-samples", tolower(hypo), tolower(bftype)),
+        columns = errorTolerance
+      )
     })
   }
 }
