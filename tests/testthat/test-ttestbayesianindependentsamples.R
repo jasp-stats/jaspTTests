@@ -335,23 +335,6 @@ options$dependent <- list("mean_NEO")
 hypotheses <- c("twoSided", "greater", "less")
 bftypes <- c("BF10", "BF01", "LogBF10")
 
-# uncomment this function to generate tables
-# makeTables <- function(tables) {
-#   for (r in rownames(tables)) for (c in colnames(tables))
-#     cat(sprintf("tables[[\"%s\", \"%s\"]] <- %s\n", r, c, tables[[r, c]]))
-# }
-
-tables <- matrix(list(), 3, 3, dimnames = list(bftypes, hypotheses))
-tables[["BF10",    "twoSided" ]] <- list(0.26954423651714, 0.0237083065632031, "mean_NEO")
-tables[["BF10",    "greater"]] <- list(0.129051393730452, 0.00163909809942946, "mean_NEO")
-tables[["BF10",    "less"]] <- list(0.410037079311444, 1.19851400702814e-06, "mean_NEO")
-tables[["BF01",    "twoSided" ]] <- list(3.70996617446284, 0.0237083065632031, "mean_NEO")
-tables[["BF01",    "greater"]] <- list(7.74885083448756, 0.00163909809942946, "mean_NEO")
-tables[["BF01",    "less"]] <- list(2.43880383130046, 1.19851400702814e-06, "mean_NEO")
-tables[["LogBF10", "twoSided" ]] <- list(-1.31102275918232, 0.0237083065632031, "mean_NEO")
-tables[["LogBF10", "greater"]] <- list(-2.04754455294982, 0.00163909809942946, "mean_NEO")
-tables[["LogBF10", "less"]] <- list(-0.891507686028008, 1.19851400702814e-06, "mean_NEO")
-
 set.seed(1)
 for (hypo in hypotheses) {
 
@@ -362,8 +345,6 @@ for (hypo in hypotheses) {
     options$bayesFactorType <- bftype
 
     results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "Kitchen Rolls", options)
-    # run once with this uncommented to generate tables, afterwards call makeTables(tables)
-    # tables[[bftype, hypo]] <- makeTestTable(getTtestTable(results)[["data"]], print = FALSE)
 
     test_that(sprintf("%s-%s Prior and Posterior plot matches", hypo, bftype), {
       plotName <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_inferentialPlots"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO_priorAndPosteriorPlot"]][["data"]]
@@ -384,8 +365,7 @@ for (hypo in hypotheses) {
     })
 
     test_that(sprintf("%s-%s Bayesian Independent Samples T-Test table results match", hypo, bftype), {
-      table <- getTtestTable(results)[["data"]]
-      jaspTools::expect_equal_tables(table, tables[[bftype, hypo]])
+      jaspTools::expect_snapshot_table(getTtestTable(results), sprintf("%s-%s-bayesian-independent-samples", tolower(hypo), tolower(bftype)))
     })
   }
 }
