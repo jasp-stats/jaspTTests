@@ -14,26 +14,16 @@ test_that("Main table results match for one pair * multiple tests", {
   options$effectSizeCi <- TRUE
   options$vovkSellke <- TRUE
   results <- jaspTools::runAnalysis("TTestPairedSamples", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("TRUE", -11.6121720596087, 1, -1.16121720596087, 99, 0.188325608332799,
-                                      -1.37211873031366, -2.22170938375, 1, 0.191325909773409, "-",
-                                      "Student", "<unicode>", "contNormal", "contGamma", "FALSE",
-                                      199, 1, -0.921188118811881, "", 0.114677177073573, -0.94536640190499,
-                                      -2.1796113893332, 0.999999999999999, "", "", "Wilcoxon", "<unicode>",
-                                      "", "", -7.99754358622852))
+  table <- results[["results"]][["ttest"]]
+  jaspTools::expect_snapshot_table(table, "one-pair-multiple-tests")
 })
 
 test_that("Main table results match for multiple pairs * one test", {
   options <- initTTestOptions("TTestPairedSamples")
   options$pairs <- list(c("contNormal", "contGamma"), c("contNormal", "contcor1"))
   results <- jaspTools::runAnalysis("TTestPairedSamples", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list("FALSE", 99, 3.4809614504484e-20, "-", -11.6121720596087, "contNormal",
-	                         "contGamma", "FALSE", 99, 0.0750733655901379, "-", -1.79895113042557,
-	                         "contNormal", "contcor1")
-  )
+  table <- results[["results"]][["ttest"]]
+  jaspTools::expect_snapshot_table(table, "multiple-pairs-one-test")
 })
 
 test_that("Normality table matches", {
@@ -41,10 +31,8 @@ test_that("Normality table matches", {
   options$pairs <- list(c("contNormal", "contGamma"))
   options$normalityTest <- TRUE
   results <- jaspTools::runAnalysis("TTestPairedSamples", "test.csv", options)
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(0.969542808533914, 0.0203952735337306, "-", "contNormal", "contGamma")
-  )
+  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  jaspTools::expect_snapshot_table(table, "normality")
 })
 
 test_that("Descriptives table matches", {
@@ -52,11 +40,8 @@ test_that("Descriptives table matches", {
   options$pairs <- list(c("contNormal", "contGamma"))
   options$descriptives <- TRUE
   results <- jaspTools::runAnalysis("TTestPairedSamples", "test.csv", options)
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-      list(100, -5.60753128268502, -0.18874858754, 1.05841360919316, 0.105841360919316,
-           "contNormal", 100, 0.753782920490781, 2.03296079621, 1.53241112621044,
-           0.153241112621044, "contGamma"))
+  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Descriptives plot matches", {

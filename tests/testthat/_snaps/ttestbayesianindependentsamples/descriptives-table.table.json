@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "N": 58,
+      "coefOfVariation": -9.204263282428483,
+      "group": "0",
+      "lowerCI": -0.36290313838696114,
+      "mean": -0.12013561482758621,
+      "sd": 1.1057598284695227,
+      "se": 0.1451933786759117,
+      "upperCI": 0.12263190873178868,
+      "variable": "contNormal"
+    },
+    {
+      "N": 42,
+      "coefOfVariation": -3.5083350408732437,
+      "group": "1",
+      "lowerCI": -0.5417745326542844,
+      "mean": -0.28349983557142855,
+      "sd": 0.9946124072170456,
+      "se": 0.15347202634745044,
+      "upperCI": -0.02522513848857283,
+      "variable": "contNormal"
+    }
+  ],
+  "footnotes": [],
+  "name": "descriptivesContainer_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "90% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "90% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

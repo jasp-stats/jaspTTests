@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "W": 0.9733836601237214,
+      "dep": "drp",
+      "p": 0.39606931640601556
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Significant results suggest a deviation from normality."
+    }
+  ],
+  "name": "AssumptionChecks_ttestNormalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "dep",
+        "title": "Residuals",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Normality (Shapiro-Wilk)"
+}

@@ -16,8 +16,10 @@ test_that("Main table results match", {
   options$defaultStandardizedEffectSize <- "cauchy"
   options$priorWidth <- 0.707
   results <- jaspTools::runAnalysis("TTestBayesianOneSample", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.508160332005368, 0.0404156306791769, "contNormal"))
+  table <- getTtestTable(results)
+  # The reported integration error differed by 7.0e-8 relative on macOS.
+  jaspTools::expect_snapshot_table(table, "bayesian-one-sample-t-test",
+                                  columns = list(error = list(rtol = 8e-8)))
 })
 
 test_that("Inferential and descriptives plots match", {
@@ -42,12 +44,9 @@ test_that("Inferential and descriptives plots match", {
   testPlot <- results[["state"]][["figures"]][[1]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "descriptives")
 
-  table <- getDescriptivesTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(100, -5.60753128268502, -0.364486647151235, -0.18874858754, 1.05841360919316,
-         0.105841360919316, -0.013010527928765, "contNormal"),
-    label = "Descriptives table"
-  )
+  snapshotTableNode <- getDescriptivesTable(results)
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptives-table")
 
   testPlot <- results[["state"]][["figures"]][[2]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "prior-posterior")
@@ -157,10 +156,9 @@ test_that("Wilcoxon results match", {
   options$test <- "wilcoxon"
   options$alternative <- "greater"
   results <- jaspTools::runAnalysis("TTestBayesianOneSample", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.0496715739967757, 351, 1.13108146904465, "contNormal", 53.6333322903677,
-                                             3339, 1.00243133242785, "contExpon")
-  )
+  snapshotTableNode <- getTtestTable(results)
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "wilcoxon")
 })
 
 test_that("Analysis handles errors", {
