@@ -17,7 +17,9 @@ test_that("Main table results match", {
   options$priorWidth <- 0.707
   results <- jaspTools::runAnalysis("TTestBayesianOneSample", "test.csv", options)
   table <- getTtestTable(results)
-  jaspTools::expect_snapshot_table(table, "bayesian-one-sample-t-test")
+  # The reported integration error differed by 7.0e-8 relative on macOS.
+  jaspTools::expect_snapshot_table(table, "bayesian-one-sample-t-test",
+                                  columns = list(error = list(rtol = 8e-8)))
 })
 
 test_that("Inferential and descriptives plots match", {

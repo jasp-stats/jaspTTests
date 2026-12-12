@@ -32,7 +32,9 @@ test_that("TTestBayesianIndependentSamples results match", {
 
   snapshotTableNode <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_ttestTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "t-test")
+  # The reported integration error differed by 1.1e-5 relative on macOS.
+  jaspTools::expect_snapshot_table(snapshotTableNode, "t-test",
+                                  columns = list(error = list(rtol = 1.2e-5)))
 
 })
 
