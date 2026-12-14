@@ -24,10 +24,10 @@ test_that("TTestIndependentSamples results match", {
 
   table <- results[["results"]][["ttest"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("TRUE", -1.71345938396515, -0.699516864283035, 22, 0.432498740047123,
+    list("TRUE", -1.71345938396515, -0.699516864283035, 22, 0.420548348474355,
      -1.25, 0.100686344874811, 0.72951831347607, "Student", "Mischief",
      "FALSE", -1.71345938396515, -0.699516864283035, 21.5414052230847,
-     0.432498740047123, -1.25, 0.100984669515183, 0.72951831347607,
+     0.420548348474355, -1.25, 0.100984669515183, 0.72951831347607,
      "Welch", "Mischief"))
 
   plotName <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_plots"]][["collection"]][["ttestDescriptives_plots_Mischief"]][["data"]]

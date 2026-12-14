@@ -18,6 +18,8 @@
 
 ## Fixed
 * Independent-samples t-test no longer returns NaN for the test statistic when the effect size type is Hedges' g but "Effect size" is unchecked.
+* Independent samples t-test: the confidence interval and standard error of Glass' delta no longer assume equal group variances; they now use the variance of both groups (Algina, Keselman & Penfield, 2006; Bonett, 2008) ([Issue #4762](https://github.com/jasp-stats/jasp-issues/issues/4762)).
+* Independent samples t-test: the standard error of Cohen's d and Hedges' g now uses the size of both groups, as in Borenstein et al. (2009, eq. 4.20 and 4.24); before, its d^2 term used only the size of group 1, so it depended on the order of the groups ([Issue #4763](https://github.com/jasp-stats/jasp-issues/issues/4763)).
 
 ## Changed
 * Normality assumption in the help and info text now refers to the residuals being normally distributed (matching the residual-based Q-Q plots and Shapiro-Wilk test) instead of the dependent variable, across one-sample, independent-samples, and paired-samples t-tests (frequentist and Bayesian).
