@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "N": 125,
+      "coefOfVariation": 0.3888888888888889,
+      "group": "1",
+      "mean": 1.7999999999999996,
+      "sd": 0.6999999999999998,
+      "se": 0.0626099033699941,
+      "variable": "Score"
+    },
+    {
+      ".isNewGroup": false,
+      "N": 150,
+      "coefOfVariation": 0.5624999999999999,
+      "group": "2",
+      "mean": 1.6,
+      "sd": 0.8999999999999999,
+      "se": 0.07348469228349534,
+      "variable": "Score"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Descriptives"
+}

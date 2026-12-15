@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "N": 12,
+      "coefOfVariation": 0.5101000100000197,
+      "group": "未选中",
+      "mean": 3.75,
+      "sd": 1.9128750375000738,
+      "se": 0.5521994589133916,
+      "variable": "Mischief"
+    },
+    {
+      ".isNewGroup": false,
+      "N": 12,
+      "coefOfVariation": 0.3302891295379082,
+      "group": "选中",
+      "mean": 5,
+      "sd": 1.651445647689541,
+      "se": 0.4767312946227962,
+      "variable": "Mischief"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestDescriptives_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "N",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefOfVariation",
+        "title": "Coefficient of variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Group Descriptives"
+}

@@ -1,0 +1,40 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Morey, R. D., & Rouder, J. N. (2015). BayesFactor (Version 0.9.11-3)[Computer software].",
+    "Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin & Review, 16, 225-237."
+  ],
+  "data": [
+    {
+      "BF": 0.26954423651713116,
+      "error": 0.023708306810687318,
+      "variable": "mean_NEO"
+    }
+  ],
+  "footnotes": [],
+  "name": "ttestContainer_ttestTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BF",
+        "title": "BF₁₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "error",
+        "title": "error %",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Independent Samples T-Test"
+}

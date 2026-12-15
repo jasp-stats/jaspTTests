@@ -1,0 +1,161 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": 0.7601727079803362,
+      "VovkSellkeMPR": 1,
+      "d": 0.15401876311257975,
+      "df": 98,
+      "effectSizeSe": 0.2031142565603522,
+      "lowerCIeffectSize": -0.2440647462098082,
+      "md": 0.16336422074384233,
+      "p": 0.4489763204666978,
+      "sed": 0.21490408564900512,
+      "test": "Student",
+      "upperCIeffectSize": 0.5513196706531148,
+      "v": "contNormal"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": 0.7732505646882692,
+      "VovkSellkeMPR": 1,
+      "d": 0.15534005063541065,
+      "df": 93.41146837047553,
+      "effectSizeSe": 0.20312293061516012,
+      "lowerCIeffectSize": -0.24280519281196208,
+      "md": 0.16336422074384233,
+      "p": 0.4413264723320036,
+      "sed": 0.21126944900415495,
+      "test": "Welch",
+      "upperCIeffectSize": 0.5526574188359387,
+      "v": "contNormal"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": 1290,
+      "VovkSellkeMPR": 1,
+      "d": 0.059113300492610765,
+      "df": "",
+      "effectSizeSe": 0.11702189494490542,
+      "lowerCIeffectSize": -0.1695779081623387,
+      "md": 0.09329842486741627,
+      "p": 0.617539087467476,
+      "sed": "",
+      "test": "Mann-Whitney",
+      "upperCIeffectSize": 0.2817635200766163,
+      "v": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test and Welch t-test, effect size is given by Cohen's d. For the Mann-Whitney test, effect size is given by the rank biserial correlation."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test and Welch t-test, location parameter is given by mean difference. For the Mann-Whitney test, location parameter is given by the Hodges-Lehmann estimate."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1: <em> 0 <\/em>, Group 2: <em> 1 <\/em>."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value,the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": " ",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "VovkSellkeMPR",
+        "title": "VS-MPR*",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Location Parameter",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Independent Samples T-Test"
+}

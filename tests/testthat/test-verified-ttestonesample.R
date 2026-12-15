@@ -14,12 +14,7 @@ test_that("Main table results match R, SPSS, SAS and MiniTab", {
 
   results <- jaspTools::runAnalysis("TTestOneSample", "OSTT.csv", options)
 
-  resultTable <- results$results$ttest$data
+  resultTable <- results$results$ttest
 
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("FALSE", 2, 99, 0.173205080756888, 1.65788291072626, 1.80157830484136,
-               2, 1.50644485946017e-36, 20, 2.33846083735979, 2.19842169515864,
-               "V1")
-  )
+  jaspTools::expect_snapshot_table(resultTable, "one-sample-t-test")
 })

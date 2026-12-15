@@ -1,0 +1,70 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": false,
+      "W": 15,
+      "df": "",
+      "p": 0.22097173539101214,
+      "sep": "-",
+      "v1": "Control",
+      "v2": "Treatment.",
+      "zstat": -1.274117978594064
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Wilcoxon signed-rank test."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v1",
+        "title": "Measure 1",
+        "type": "string"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "v2",
+        "title": "Measure 2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "zstat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Paired Samples T-Test"
+}

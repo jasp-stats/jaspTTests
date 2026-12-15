@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "W": 0.9125686313568249,
+      "p": 0.1482635160316007,
+      "sep": "-",
+      "v1": "Moon",
+      "v2": "Other"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Significant results suggest a deviation from normality."
+    }
+  ],
+  "name": "AssumptionChecks_ttestNormalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "v2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Normality (Shapiro-Wilk)"
+}
