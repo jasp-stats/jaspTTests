@@ -1,0 +1,48 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "dfOne": 1,
+      "dfTwo": 42,
+      "fStat": 2.341818597575404,
+      "p": 0.13344029416893255,
+      "variable": "drp"
+    }
+  ],
+  "footnotes": [],
+  "name": "AssumptionChecks_equalityVariance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fStat",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "name": "dfOne",
+        "title": "df<sub>1<\/sub>",
+        "type": "integer"
+      },
+      {
+        "name": "dfTwo",
+        "title": "df<sub>2<\/sub>",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Equality of Variances (Brown-Forsythe)"
+}

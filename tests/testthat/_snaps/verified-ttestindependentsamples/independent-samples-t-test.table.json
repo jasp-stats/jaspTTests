@@ -1,0 +1,101 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": 2.025662657288294,
+      "df": 273,
+      "lowerCIlocationParameter": 0.005624928443837247,
+      "md": 0.1999999999999995,
+      "p": 0.04377201976013465,
+      "sed": 0.09873312285261492,
+      "test": "Student",
+      "upperCIlocationParameter": 0.39437507155616175,
+      "v": "Score"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": 2.0716769761625997,
+      "df": 271.76153541037183,
+      "lowerCIlocationParameter": 0.009938364877458599,
+      "md": 0.1999999999999995,
+      "p": 0.03923898305841114,
+      "sed": 0.09654014708917734,
+      "test": "Welch",
+      "upperCIlocationParameter": 0.39006163512254044,
+      "v": "Score"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1: <em> 1 <\/em>, Group 2: <em> 2 <\/em>."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": " ",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Mean Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIlocationParameter",
+        "overTitle": "95% CI for Mean Difference",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIlocationParameter",
+        "overTitle": "95% CI for Mean Difference",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Independent Samples T-Test"
+}

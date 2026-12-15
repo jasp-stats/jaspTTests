@@ -1,0 +1,140 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": -0.38580477218117376,
+      "d": -0.0909350568744797,
+      "df": 17,
+      "effectSizeSe": 0.23618902414572557,
+      "lowerCIeffectSize": -0.5525766966674998,
+      "lowerCIlocationParameter": -0.2190428557177746,
+      "m": -0.03386243386243387,
+      "p": 0.7044266233887772,
+      "test": "Student",
+      "upperCIeffectSize": 0.3733488716052673,
+      "upperCIlocationParameter": 0.15131798799290685,
+      "v": "marieAguirre"
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": 61,
+      "d": -0.1029411764705882,
+      "df": "",
+      "effectSizeSe": 0.276970835977861,
+      "lowerCIeffectSize": -0.5788406494337252,
+      "lowerCIlocationParameter": -0.28571825336767026,
+      "m": -6.949267326838982e-05,
+      "p": 0.7326719227208898,
+      "test": "Wilcoxon",
+      "upperCIeffectSize": 0.42526596228478825,
+      "upperCIlocationParameter": 0.16669268937540138,
+      "v": "marieAguirre"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test, effect size is given by Cohen's <em>d<\/em>. For the Wilcoxon test, effect size is given by the matched rank biserial correlation. "
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test, location difference estimate is given by the sample mean difference <em>d<\/em>. For the Wilcoxon test, location difference estimate is given by the Hodges-Lehmann estimate."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test, the alternative hypothesis specifies that the mean is different from 0.5. For the Wilcoxon test, the alternative hypothesis specifies that the median is different from 0.5."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "m",
+        "title": "Location Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIlocationParameter",
+        "overTitle": "95% CI for Location Difference",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIlocationParameter",
+        "overTitle": "95% CI for Location Difference",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One Sample T-Test"
+}

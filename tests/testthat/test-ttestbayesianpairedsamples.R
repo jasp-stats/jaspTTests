@@ -19,8 +19,8 @@ test_that("Main table results match", {
   options$informativeTScale <- 0.5
   options$informativeTDf <- 2
   results <- jaspTools::runAnalysis("TTestBayesianPairedSamples", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.013095851317331353, 9.7701091946791824e-08, "-", "contNormal", "contGamma"))
+  table <- getTtestTable(results)
+  jaspTools::expect_snapshot_table(table, "bayesian-paired-samples-t-test")
 })
 
 test_that("Inferential and descriptives plots match", {
@@ -45,14 +45,9 @@ test_that("Inferential and descriptives plots match", {
   testPlot <- results[["state"]][["figures"]][[1]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "descriptives")
 
-  table <- getDescriptivesTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(100, -5.60753128268502, -0.364486647151235, -0.18874858754, 1.05841360919316,
-         0.105841360919316, -0.013010527928765, "contNormal", 100, 0.753782920490781,
-         1.77852060807582, 2.03296079621, 1.53241112621044, 0.153241112621044,
-         2.28740098434418, "contGamma"),
-    label = "Descriptives table"
-  )
+  snapshotTableNode <- getDescriptivesTable(results)
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptives-table")
 
   testPlot <- results[["state"]][["figures"]][[2]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "prior-posterior")

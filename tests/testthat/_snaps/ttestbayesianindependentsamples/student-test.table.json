@@ -1,0 +1,47 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Gronau, Q. F., Ly, A., & Wagenmakers, E.-J. (2020). Informed Bayesian t-tests. The American Statistician, 74, 137-143."
+  ],
+  "data": [
+    {
+      "BF": 0.12367803646997017,
+      "error": 0.02174378903510338,
+      "variable": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For all tests, the alternative hypothesis specifies that the location of group <em>0<\/em> is greater than the location of group <em>1<\/em>."
+    }
+  ],
+  "name": "ttestContainer_ttestTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BF",
+        "title": "BF₊₀",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3;~",
+        "name": "error",
+        "title": "error %",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Independent Samples T-Test"
+}

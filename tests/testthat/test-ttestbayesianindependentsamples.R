@@ -19,8 +19,8 @@ test_that("Main table results match for Student test", {
   options$informativeCauchyLocation <- 1
   options$informativeCauchyScale <- 0.5
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.123678036469976, 0.021743789040271, "contNormal"))
+  table <- getTtestTable(results)
+  jaspTools::expect_snapshot_table(table, "student-test")
 })
 
 # Independent positive-half-space references; likelihood and prior df differ.
@@ -115,8 +115,8 @@ test_that("Main table results match for Wilcoxon test", {
   options$wilcoxonSamples <- 100
   options$alternative <- "greater"
   results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "test.csv", options)
-  table <- getTtestTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(0.332794753191522, 1290, 0.998523270960315, "contNormal"))
+  table <- getTtestTable(results)
+  jaspTools::expect_snapshot_table(table, "wilcoxon-test")
 })
 
 test_that("Inferential and descriptives plots match", {
@@ -142,15 +142,9 @@ test_that("Inferential and descriptives plots match", {
   testPlot <- results[["state"]][["figures"]][[1]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "descriptives")
 
-  table <- getDescriptivesTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table,
-     list(58, -9.20426328242848, 0, -0.362903138386961, -0.120135614827586,
-          1.10575982846952, 0.145193378675912, 0.122631908731789, "contNormal",
-          42, -3.50833504087324, 1, -0.541774532654284, -0.283499835571429,
-          0.994612407217046, 0.15347202634745, -0.0252251384885728, "contNormal"
-          ),
-    label = "Descriptives table"
-  )
+  snapshotTableNode <- getDescriptivesTable(results)
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptives-table")
 
   testPlot <- results[["state"]][["figures"]][[2]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "prior-posterior")
@@ -341,23 +335,6 @@ options$dependent <- list("mean_NEO")
 hypotheses <- c("twoSided", "greater", "less")
 bftypes <- c("BF10", "BF01", "LogBF10")
 
-# uncomment this function to generate tables
-# makeTables <- function(tables) {
-#   for (r in rownames(tables)) for (c in colnames(tables))
-#     cat(sprintf("tables[[\"%s\", \"%s\"]] <- %s\n", r, c, tables[[r, c]]))
-# }
-
-tables <- matrix(list(), 3, 3, dimnames = list(bftypes, hypotheses))
-tables[["BF10",    "twoSided" ]] <- list(0.26954423651714, 0.0237083065632031, "mean_NEO")
-tables[["BF10",    "greater"]] <- list(0.129051393730452, 0.00163909809942946, "mean_NEO")
-tables[["BF10",    "less"]] <- list(0.410037079311444, 1.19851400702814e-06, "mean_NEO")
-tables[["BF01",    "twoSided" ]] <- list(3.70996617446284, 0.0237083065632031, "mean_NEO")
-tables[["BF01",    "greater"]] <- list(7.74885083448756, 0.00163909809942946, "mean_NEO")
-tables[["BF01",    "less"]] <- list(2.43880383130046, 1.19851400702814e-06, "mean_NEO")
-tables[["LogBF10", "twoSided" ]] <- list(-1.31102275918232, 0.0237083065632031, "mean_NEO")
-tables[["LogBF10", "greater"]] <- list(-2.04754455294982, 0.00163909809942946, "mean_NEO")
-tables[["LogBF10", "less"]] <- list(-0.891507686028008, 1.19851400702814e-06, "mean_NEO")
-
 set.seed(1)
 for (hypo in hypotheses) {
 
@@ -368,8 +345,6 @@ for (hypo in hypotheses) {
     options$bayesFactorType <- bftype
 
     results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", "Kitchen Rolls", options)
-    # run once with this uncommented to generate tables, afterwards call makeTables(tables)
-    # tables[[bftype, hypo]] <- makeTestTable(getTtestTable(results)[["data"]], print = FALSE)
 
     test_that(sprintf("%s-%s Prior and Posterior plot matches", hypo, bftype), {
       plotName <- results[["results"]][["ttestContainer"]][["collection"]][["ttestContainer_inferentialPlots"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO"]][["collection"]][["ttestContainer_inferentialPlots_mean_NEO_priorAndPosteriorPlot"]][["data"]]
@@ -390,8 +365,15 @@ for (hypo in hypotheses) {
     })
 
     test_that(sprintf("%s-%s Bayesian Independent Samples T-Test table results match", hypo, bftype), {
-      table <- getTtestTable(results)[["data"]]
-      jaspTools::expect_equal_tables(table, tables[[bftype, hypo]])
+      # For the greater alternative, macOS integration error differed by 1.25e-6 relative.
+      errorTolerance <- switch(hypo,
+        twoSided = list(error = list(rtol = 5e-7)),
+        greater = list(error = list(rtol = 1.5e-6))
+      )
+      jaspTools::expect_snapshot_table(
+        getTtestTable(results), sprintf("%s-%s-bayesian-independent-samples", tolower(hypo), tolower(bftype)),
+        columns = errorTolerance
+      )
     })
   }
 }

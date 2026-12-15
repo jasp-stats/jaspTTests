@@ -11,12 +11,8 @@ test_that("Main table results match for t-test", {
   options$effectSize <- TRUE
   options$vovkSellke <- TRUE
   results <- jaspTools::runAnalysis("TTestOneSample", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("FALSE", 6.42284229078859e+20, 1.32664189226908, 99, 0.137112703830157,
-                                      2.03296079621, 1.08315413981152e-23, 13.2664189226908, "contGamma"
-                                 )
-  )
+  table <- results[["results"]][["ttest"]]
+  jaspTools::expect_snapshot_table(table, "one-sample-t-test")
 })
 
 test_that("Main table results match for Wilcoxon signed rank", {
@@ -30,12 +26,9 @@ test_that("Main table results match for Wilcoxon signed rank", {
   options$wilcoxon <- TRUE
 
   results <- jaspTools::runAnalysis("TTestOneSample", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
+  table <- results[["results"]][["ttest"]]
 
-  jaspTools::expect_equal_tables(table,
-                                 list("FALSE", 1789, -0.291485148514852, 0.114677177073573, -0.482275183604466,
-                                      -0.225731139327267, 0.0114424559827519, -0.0742951335226289,
-                                      "contNormal"))
+  jaspTools::expect_snapshot_table(table, "wilcoxon-signed-rank")
 })
 
 # https://github.com/jasp-stats/jasp-issues/issues/1158
@@ -55,17 +48,9 @@ test_that("Rank biserial is consistent with rcompanion::wilcoxonOneSampleRC", {
 
   results <- jaspTools::runAnalysis("TTestOneSample", tempTestDat, options)
 
-  resultTable <- results[["results"]][["ttest"]][["data"]]
+  resultTable <- results[["results"]][["ttest"]]
 
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("TRUE", -0.385804772181173, -0.0909350568744795, 17, 0.236189024145726,
-               -0.552576696667502, -0.219042855717775, -0.0338624338624338,
-               0.704426623388777, "Student", 0.373348871605267, 0.151317987992907,
-               "marieAguirre", "FALSE", 61, -0.102941176470588, "", 0.276970835977861,
-               -0.578840649433725, -0.28571825336767, -6.94926732683898e-05,
-               0.73267192272089, "Wilcoxon", 0.425265962284788, 0.166692689375401,
-               "marieAguirre"))
+  jaspTools::expect_snapshot_table(resultTable, "rank-biserial")
 })
 
 test_that("Main table results match for Z-test", {
@@ -77,11 +62,8 @@ test_that("Main table results match for Z-test", {
   options$effectSize <- TRUE
   options$effectSizeCi <- TRUE
   results <- jaspTools::runAnalysis("TTestOneSample", "test.csv", options)
-  table <- results[["results"]][["ttest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("FALSE", -1.25832391693333, -0.125832391693333, 0.100395064390618,
-                                      -0.321828790147339, 0.208274634966236, 0.070164006760672, "contNormal"
-                                 ))
+  table <- results[["results"]][["ttest"]]
+  jaspTools::expect_snapshot_table(table, "z-test")
 })
 
 test_that("Normality table matches", {
@@ -89,8 +71,8 @@ test_that("Normality table matches", {
   options$dependent <- "contGamma"
   options$normalityTest <- TRUE
   results <- jaspTools::runAnalysis("TTestOneSample", "test.csv", options)
-  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0.876749741598208, 1.32551553117109e-07, "contGamma"))
+  table <- results[["results"]][["AssumptionChecks"]][["collection"]][["AssumptionChecks_ttestNormalTable"]]
+  jaspTools::expect_snapshot_table(table, "normality")
 })
 
 test_that("Descriptives table matches", {
@@ -98,10 +80,8 @@ test_that("Descriptives table matches", {
   options$dependent <- "contGamma"
   options$descriptives <- TRUE
   results <- jaspTools::runAnalysis("TTestOneSample", "test.csv", options)
-  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(100, 0.753782920490781, 2.03296079621, 1.53241112621044, 0.153241112621044,
-                                      "contGamma"))
+  table <- results[["results"]][["ttestDescriptives"]][["collection"]][["ttestDescriptives_table"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Descriptives plot matches", {

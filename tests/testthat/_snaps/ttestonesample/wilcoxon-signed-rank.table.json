@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": false,
+      "V": 1789,
+      "d": -0.2914851485148515,
+      "effectSizeSe": 0.11467717707357344,
+      "lowerCIeffectSize": -0.4822751836044656,
+      "m": -0.22573113932726713,
+      "p": 0.011442455982751933,
+      "upperCIeffectSize": -0.07429513352262888,
+      "v": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " For the Wilcoxon test, the alternative hypothesis specifies that the median is different from 0."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Wilcoxon signed-rank test."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "v",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "V",
+        "title": "V",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "m",
+        "title": "Hodges-Lehmann Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Rank-Biserial Correlation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Rank-Biserial Correlation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIeffectSize",
+        "overTitle": "95% CI for Rank-Biserial Correlation",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIeffectSize",
+        "overTitle": "95% CI for Rank-Biserial Correlation",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One Sample T-Test"
+}

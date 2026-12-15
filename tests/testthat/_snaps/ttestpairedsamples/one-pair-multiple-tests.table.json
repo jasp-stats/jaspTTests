@@ -1,0 +1,166 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Statistic": -11.612172059608742,
+      "VovkSellkeMPR": 1,
+      "d": -1.1612172059608743,
+      "df": 99,
+      "effectSizeSe": 0.18832560833279927,
+      "lowerCIeffectSize": -1.372118730313656,
+      "md": -2.22170938375,
+      "p": 1,
+      "sed": 0.19132590977340871,
+      "sep": "-",
+      "test": "Student",
+      "upperCIeffectSize": "∞",
+      "v1": "contNormal",
+      "v2": "contGamma",
+      "zstat": null
+    },
+    {
+      ".isNewGroup": false,
+      "Statistic": 199,
+      "VovkSellkeMPR": 1,
+      "d": -0.9211881188118812,
+      "df": "",
+      "effectSizeSe": 0.11467717707357344,
+      "lowerCIeffectSize": -0.9453664019049897,
+      "md": -2.1796113893332008,
+      "p": 0.9999999999999993,
+      "sed": "",
+      "sep": "",
+      "test": "Wilcoxon",
+      "upperCIeffectSize": "∞",
+      "v1": "",
+      "v2": "",
+      "zstat": -7.99754358622852
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For all tests, the alternative hypothesis specifies that contNormal is greater than contGamma."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test, effect size is given by Cohen's <em>d<\/em>. For the Wilcoxon test, effect size is given by the matched rank biserial correlation."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For the Student t-test, location parameter is given by mean difference <em>d<\/em>. For the Wilcoxon test, location parameter is given by the Hodges-Lehmann estimate."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value,the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "ttest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "v1",
+        "title": "Measure 1",
+        "type": "string"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "v2",
+        "title": "Measure 2",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "zstat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "VovkSellkeMPR",
+        "title": "VS-MPR*",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "md",
+        "title": "Location Parameter",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sed",
+        "title": "SE Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d",
+        "title": "Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSizeSe",
+        "title": "SE Effect Size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCIeffectSize",
+        "overTitle": "95% CI for Effect Size",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Paired Samples T-Test"
+}

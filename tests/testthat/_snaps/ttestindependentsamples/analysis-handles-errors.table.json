@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "W": 0.9733836601237214,
+      "dep": "drp",
+      "p": 0.39606931640601556
+    },
+    {
+      ".footnotes": {
+        "W": [
+          1
+        ]
+      },
+      "W": "NaN",
+      "dep": "g",
+      "p": null
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Significant results suggest a deviation from normality."
+    },
+    {
+      "cols": [
+        "W"
+      ],
+      "myOrder": 13,
+      "rows": [
+        "g"
+      ],
+      "symbol": 0,
+      "text": "The variance in g is equal to 0 after grouping on group"
+    }
+  ],
+  "name": "AssumptionChecks_ttestNormalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "dep",
+        "title": "Residuals",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Normality (Shapiro-Wilk)"
+}
