@@ -6,7 +6,7 @@ context("Library: Weight Gain")
 test_that("TTestOneSample (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testExamplePath("Weight Gain.jasp")
+  jaspFile <- jaspTools::examplePath("Weight Gain.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
