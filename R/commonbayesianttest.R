@@ -1029,7 +1029,7 @@
         if (isTryError(obj)) {
           plot$setError(.extractErrorMessage(obj))
         } else {
-          plot$plotObject <- obj
+          .setPlotObjectWithExport(plot, obj)
         }
       } else {
         if (!isFALSE(errors[[var]])) {
@@ -1041,6 +1041,16 @@
       }
     }
   }
+}
+
+.setPlotObjectWithExport <- function(plot, obj) {
+  exportData <- attr(obj, "machineRead_export")
+  if (!is.null(exportData)) {
+    attr(obj, "machineRead_export") <- NULL
+    if (exists("export", envir = plot, inherits = FALSE))
+      plot$export <- exportData
+  }
+  plot$plotObject <- obj
 }
 
 .ttestBayesianPlotRobustness <- function(collection, dependents, errors, dataset,
@@ -1109,7 +1119,7 @@
         if (isTryError(obj)) {
           plot$setError(.extractErrorMessage(obj))
         } else {
-          plot$plotObject <- obj
+          .setPlotObjectWithExport(plot, obj)
         }
       } else {
         if (!isFALSE(errors[[var]])) {
@@ -1198,7 +1208,7 @@
         if (isTryError(obj)) {
           plot$setError(.extractErrorMessage(obj))
         } else {
-          plot$plotObject <- obj
+          .setPlotObjectWithExport(plot, obj)
         }
       } else {
         if (!isFALSE(errors[[var]])) {
@@ -1511,6 +1521,20 @@
       hypothesis   = hypothesis,
       bfType       = bfType
     )
+  )
+
+  # Tag machine-readable context for this plot (extracted into plot$export by caller).
+  attr(plot, "machineRead_export") <- list(
+    bfType           = bfType,
+    userPriorWidth   = r,
+    userPriorBF      = BF10user,
+    maxBF            = maxBF10,
+    maxBFPriorWidth  = maxBFrVal,
+    mediumPriorBF    = if (BFH1H0) BF10m else 1 / BF10m,
+    widePriorBF      = BF10w,
+    ultrawidePriorBF = BF10ultra,
+    priorWidths      = rValues,
+    bf10AcrossPriors = BF10
   )
 
   return(plot)
@@ -1957,6 +1981,17 @@
       hypothesis      = hypothesis
     )
   )
+
+  # Tag machine-readable context for this plot (extracted into plot$export by caller).
+  attr(plot, "machineRead_export") <- list(
+    priorWidth       = r,
+    finalBF          = BF,
+    bfType           = bftype,
+    bf10Sequential   = BF10,
+    ultrawidePriorBF = if (plotDifferentPriors) BF10u else NULL,
+    widePriorBF      = if (plotDifferentPriors) BF10w else NULL
+  )
+
   return(plot)
 }
 
@@ -2291,6 +2326,21 @@
       effectSizeLabel = gettext("Effect size")
     )
   )
+
+  # Tag machine-readable context for this plot (extracted into plot$export by caller).
+  attr(plot, "machineRead_export") <- list(
+    medianDelta  = medianPosterior,
+    ciLow        = CIlow,
+    ciHigh       = CIhigh,
+    ciLevel      = ciValue,
+    priorWidth   = r,
+    bf10         = BF10,
+    bf01         = BF01,
+    tValue       = t,
+    n1           = n1,
+    n2           = n2
+  )
+
   return(plot)
 
 }
