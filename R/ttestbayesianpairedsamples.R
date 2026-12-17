@@ -162,7 +162,8 @@ TTestBayesianPairedSamplesInternal <- function(jaspResults, dataset, options) {
           if (!is.null(ttestResults[["delta"]][[var]]))
             ttestResults[["tValue"]][[var]] <- median(ttestResults[["delta"]][[var]])
           ttestResults[["n1"]][var]       <- length(x)
-          wValue <- unname(wilcox.test(x, y, paired = TRUE)[["statistic"]])
+          diffsNonZero <- (x - y)[x != y]
+          wValue <- if (length(diffsNonZero) > 0L) unname(stats::wilcox.test(diffsNonZero)[["statistic"]]) else 0
           error <- wValue
           ttestRows[var, "rHat"] <- rHat
 

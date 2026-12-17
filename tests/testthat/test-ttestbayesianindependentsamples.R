@@ -377,3 +377,27 @@ for (hypo in hypotheses) {
     })
   }
 }
+
+test_that("Bayesian Mann-Whitney Gibbs sampler does not attenuate delta via in-place oldDeltaProp decay", {
+  # Deterministic normal-quantile groups separated by 1.4 SD (n1 = n2 = 22).
+  # Overwriting oldDeltaProp inside the observation loop shrunk posterior median delta to ~-1.00
+  # and attenuated BF-0 to ~55; the fixed van Doorn et al. (2020) conditional yields median ~-1.21
+  # and BF-0 > 100.
+  qGrid <- stats::qnorm(stats::ppoints(22))
+  dataset <- data.frame(
+    group = factor(rep(c("A", "B"), each = 22), levels = c("A", "B")),
+    score = c(qGrid, qGrid + 1.4)
+  )
+  options <- initTTestOptions("TTestBayesianIndependentSamples")
+  options$dependent <- "score"
+  options$group <- "group"
+  options$test <- "wilcoxon"
+  options$alternative <- "less"
+  options$wilcoxonSamples <- 500
+  options$setSeed <- TRUE
+  options$seed <- 42
+  results <- jaspTools::runAnalysis("TTestBayesianIndependentSamples", dataset, options)
+  row <- getTtestTable(results)[["data"]][[1L]]
+  expect_true(is.finite(row[["BF"]]) && row[["BF"]] > 100)
+  expect_true(is.finite(row[["rHat"]]) && row[["rHat"]] < 1.05)
+})

@@ -226,12 +226,23 @@ TTestPairedSamplesInternal <- function(jaspResults, dataset = NULL, options, ...
 
   ## if Wilcox box is ticked, run a paired wilcoxon signed rank test
   if (test == "Wilcoxon") {
+    diffs <- c1 - c2
+    nz    <- diffs != 0
+    nd    <- sum(nz)
     res <- stats::wilcox.test(c1, c2, paired = TRUE,
                               conf.level = optionsList$percentConfidenceMeanDiff,
                               conf.int = TRUE,
                               alternative = direction)
+    # R >= 4.6 uses Pratt zero-handling for n < 50 while still dropping zeros for n >= 50.
+    # Compute W and p on non-zero differences so W, z, and rank-biserial correlation
+    # (which divides by maxw = nd*(nd+1)/2) stay consistent across all n and R versions,
+    # while keeping all pairs for the Hodges-Lehmann location estimate and its CI.
+    if (nd > 0L && nd < n) {
+      resNonZero <- stats::wilcox.test(diffs[nz], alternative = direction)
+      res$statistic <- resNonZero$statistic
+      res$p.value   <- resNonZero$p.value
+    }
     # only count the difference scores that are not 0.
-    nd   <- sum(c1 - c2 != 0)
     maxw <- (nd * (nd + 1))/2
     d    <- as.numeric((res$statistic / maxw) * 2 - 1)
     zstat <- (res$statistic - ((nd * (nd + 1)) / 4 ) ) /

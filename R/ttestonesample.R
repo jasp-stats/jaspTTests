@@ -250,11 +250,22 @@ TTestOneSampleInternal <- function(jaspResults, dataset = NULL, options, ...) {
   n   <- length(dat)
   usedConfLevel <- options[["meanDifferenceCiLevel"]]
   if (test == "Wilcoxon") {
+    diffs <- dat - options[["testValue"]]
+    nz    <- diffs != 0
+    nd    <- sum(nz)
     tempResult <- stats::wilcox.test(dat, alternative = direction, mu = options[["testValue"]],
                                      conf.level = optionsList[["percentConfidenceMeanDiff"]], conf.int = TRUE)
+    # R >= 4.6 uses Pratt zero-handling for n < 50 while still dropping zeros for n >= 50.
+    # Compute W and p on non-zero differences so W and rank-biserial correlation
+    # (which divides by maxw = nd*(nd+1)/2) stay consistent across all n and R versions,
+    # while keeping all observations for the Hodges-Lehmann location estimate and its CI.
+    if (nd > 0L && nd < n) {
+      resNonZero <- stats::wilcox.test(diffs[nz], alternative = direction)
+      tempResult[["statistic"]] <- resNonZero[["statistic"]]
+      tempResult[["p.value"]]   <- resNonZero[["p.value"]]
+    }
     usedConfLevel <- attr(tempResult$conf.int, "conf.level")
     df   <- ifelse(is.null(tempResult[["parameter"]]), "", as.numeric(tempResult[["parameter"]]))
-    nd   <- sum(dat != options[["testValue"]])
     maxw <- (nd * (nd + 1)) / 2
     d    <- as.numeric((tempResult[["statistic"]] / maxw) * 2 - 1)
     wSE  <- sqrt((nd * (nd + 1) * (2 * nd + 1)) / 6) /2
