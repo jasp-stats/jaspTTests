@@ -126,7 +126,7 @@ test_that("Analysis handles errors", {
   options$dependent <- c("drp", "g")
   options$group <- "group"
   options$normalityTest <- TRUE
-  dataset <- testExamplePath("Directed Reading Activities.csv")
+  dataset <- jaspTools::examplePath("Directed Reading Activities.csv", source = "library")
   results <- jaspTools::runAnalysis("TTestIndependentSamples", dataset, options)
   status <- results[["status"]]
   expect_identical(status, "complete", label = "Shapiro-Wilk fails gracefully")

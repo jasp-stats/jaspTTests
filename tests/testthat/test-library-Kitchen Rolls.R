@@ -6,7 +6,7 @@ context("Library: Kitchen Rolls")
 test_that("TTestBayesianIndependentSamples (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testExamplePath("Kitchen Rolls.jasp")
+  jaspFile <- jaspTools::examplePath("Kitchen Rolls.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -33,7 +33,7 @@ test_that("TTestBayesianIndependentSamples (analysis 1) results match", {
 test_that("TTestIndependentSamples (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testExamplePath("Kitchen Rolls.jasp")
+  jaspFile <- jaspTools::examplePath("Kitchen Rolls.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

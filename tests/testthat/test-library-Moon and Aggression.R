@@ -6,7 +6,7 @@ context("Library: Moon and Aggression")
 test_that("TTestPairedSamples results match", {
 
   # Load from JASP example file
-  jaspFile <- testExamplePath("Moon and Aggression.jasp")
+  jaspFile <- jaspTools::examplePath("Moon and Aggression.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
