@@ -253,17 +253,13 @@ TTestOneSampleInternal <- function(jaspResults, dataset = NULL, options, ...) {
     diffs <- dat - options[["testValue"]]
     nz    <- diffs != 0
     nd    <- sum(nz)
-    tempResult <- stats::wilcox.test(dat, alternative = direction, mu = options[["testValue"]],
-                                     conf.level = optionsList[["percentConfidenceMeanDiff"]], conf.int = TRUE)
     # R >= 4.6 uses Pratt zero-handling for n < 50 while still dropping zeros for n >= 50.
-    # Compute W and p on non-zero differences so W and rank-biserial correlation
-    # (which divides by maxw = nd*(nd+1)/2) stay consistent across all n and R versions,
-    # while keeping all observations for the Hodges-Lehmann location estimate and its CI.
-    if (nd > 0L && nd < n) {
-      resNonZero <- stats::wilcox.test(diffs[nz], alternative = direction)
-      tempResult[["statistic"]] <- resNonZero[["statistic"]]
-      tempResult[["p.value"]]   <- resNonZero[["p.value"]]
-    }
+    # Drop zero differences before calling stats::wilcox.test() so W, p, the Hodges-Lehmann
+    # location estimate, its CI, and rank-biserial correlation (maxw = nd*(nd+1)/2) all use
+    # the exact same non-zero observations on every R version (matching pre-4.6 R).
+    datWilcox <- if (nd > 0L) dat[nz] else dat
+    tempResult <- stats::wilcox.test(datWilcox, alternative = direction, mu = options[["testValue"]],
+                                     conf.level = optionsList[["percentConfidenceMeanDiff"]], conf.int = TRUE)
     usedConfLevel <- attr(tempResult$conf.int, "conf.level")
     df   <- ifelse(is.null(tempResult[["parameter"]]), "", as.numeric(tempResult[["parameter"]]))
     maxw <- (nd * (nd + 1)) / 2

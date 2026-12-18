@@ -162,6 +162,8 @@ test_that("One-sample Wilcoxon with zero differences keeps W and rank-biserial b
   options$testValue <- 5
   options$student <- FALSE
   options$wilcoxon <- TRUE
+  options$meanDifference <- TRUE
+  options$meanDifferenceCi <- TRUE
   options$effectSize <- TRUE
   options$effectSizeCi <- TRUE
   results <- jaspTools::runAnalysis("TTestOneSample", dataset, options)
@@ -170,6 +172,10 @@ test_that("One-sample Wilcoxon with zero differences keeps W and rank-biserial b
   maxw <- nd * (nd + 1) / 2
   expect_equal(row[["V"]], maxw)
   expect_equal(row[["d"]], 1.0, tolerance = 1e-12)
+  # Hodges-Lehmann location estimate & CI must also use the non-zero differences (matching R < 4.6)
+  expect_equal(row[["m"]], 15.5, tolerance = 1e-12)
+  expect_equal(row[["lowerCIlocationParameter"]], 12.0, tolerance = 1e-12)
+  expect_equal(row[["upperCIlocationParameter"]], 19.0, tolerance = 1e-12)
 
   datasetMixed <- data.frame(x = c(rep(5, 12), 5 + c(-5:-1, 1:15)))
   resultsMixed <- jaspTools::runAnalysis("TTestOneSample", datasetMixed, options)

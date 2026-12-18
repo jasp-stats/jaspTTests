@@ -274,6 +274,8 @@ test_that("Paired Wilcoxon with zero differences keeps W, z, and rank-biserial c
   options$pairs <- list(c("a", "b"))
   options$student <- FALSE
   options$wilcoxon <- TRUE
+  options$meanDifference <- TRUE
+  options$meanDifferenceCi <- TRUE
   options$effectSize <- TRUE
   options$effectSizeCi <- TRUE
   results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)
@@ -284,6 +286,10 @@ test_that("Paired Wilcoxon with zero differences keeps W, z, and rank-biserial c
   expect_equal(row[["W"]], maxw)
   expect_equal(row[["d"]], 1.0, tolerance = 1e-12)
   expect_equal(row[["zstat"]], expectedZ, tolerance = 1e-10)
+  # Hodges-Lehmann location estimate & CI must also use the non-zero differences (matching R < 4.6)
+  expect_equal(row[["md"]], 15.5, tolerance = 1e-12)
+  expect_equal(row[["lowerCIlocationParameter"]], 12.0, tolerance = 1e-12)
+  expect_equal(row[["upperCIlocationParameter"]], 19.0, tolerance = 1e-12)
 
   # Mixed-sign differences with zeros: r_rb and its 95% CI must stay strictly finite inside [-1, 1]
   diffsMixed <- c(rep(0, 12), -5:-1, 1:15)
