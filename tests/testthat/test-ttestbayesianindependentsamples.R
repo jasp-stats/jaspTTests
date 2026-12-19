@@ -377,3 +377,25 @@ for (hypo in hypotheses) {
     })
   }
 }
+
+test_that("Bayesian Mann-Whitney Gibbs sampler does not attenuate delta via in-place oldDeltaProp decay", {
+  # Deterministic normal-quantile groups separated by 1.4 SD (n1 = n2 = 22).
+  # Overwriting oldDeltaProp inside the observation loop shrunk posterior median delta to ~-1.05..-1.00;
+  # the fixed van Doorn et al. (2020) conditional yields median ~-1.26 (exact numerical integration).
+  qGrid <- stats::qnorm(stats::ppoints(22))
+  res <- testthat::with_mocked_bindings(
+    progressbarTick = function(...) invisible(NULL),
+    .package = "jaspTTests",
+    {
+      set.seed(1)
+      jaspTTests:::.rankSumGibbsSampler(
+        xVals = qGrid,
+        yVals = qGrid + 1.4,
+        nSamples = 1000,
+        nChains = 5
+      )
+    }
+  )
+  expect_true(is.finite(median(res[["deltaSamples"]])) && median(res[["deltaSamples"]]) < -1.15)
+  expect_true(is.finite(res[["rHat"]]) && res[["rHat"]] < 1.05)
+})

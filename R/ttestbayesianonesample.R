@@ -150,7 +150,8 @@ TTestBayesianOneSampleInternal <- function(jaspResults, dataset, options, state 
         if (!is.null(ttestResults[["delta"]][[var]]))
           ttestResults[["tValue"]][[var]] <- median(ttestResults[["delta"]][[var]])
         ttestResults[["n1"]][var]       <- length(x)
-        wValue <- unname(wilcox.test(x)[["statistic"]])
+        xNonZero <- x[x != 0]
+        wValue <- if (length(xNonZero) > 0L) unname(stats::wilcox.test(xNonZero)[["statistic"]]) else 0
         error <- wValue
         ttestRows[var, "rHat"] <- rHat
 

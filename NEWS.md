@@ -17,6 +17,8 @@
 # jaspTTests (development version)
 
 ## Fixed
+* Bayesian independent samples Mann-Whitney U test: `.rankSumGibbsSampler()` no longer overwrites `oldDeltaProp` inside the per-observation loop, which previously shrank latent group separation toward 0 and attenuated Bayes factors toward H0.
+* Paired and one-sample Wilcoxon signed-rank tests (classical and Bayesian): compute `W`, `p`, the Hodges-Lehmann location estimate, and its confidence interval consistently on non-zero differences across all sample sizes and R versions so R >= 4.6 Pratt zero-handling (`n < 50`) no longer produces `|r_rb| > 1`, `NaN` effect-size CIs, inconsistent `z`-statistics, or version-dependent location estimates. Note that for data with zero differences, `p`-values now come from the exact test on the non-zero differences rather than the normal approximation used in JASP 0.99.
 * Independent-samples t-test no longer returns NaN for the test statistic when the effect size type is Hedges' g but "Effect size" is unchecked.
 
 ## Changed

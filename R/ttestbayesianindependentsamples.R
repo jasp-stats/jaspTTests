@@ -278,13 +278,9 @@ TTestBayesianIndependentSamplesInternal <- function(jaspResults, dataset, option
         currentRank <- allRanks[i]
 
         currentBounds <- .upperLowerTruncation(ranks=allRanks, values=currentVals, currentRank=currentRank)
-        if (i <= n1) {
-          oldDeltaProp <- -0.5*oldDeltaProp
-        } else {
-          oldDeltaProp <- 0.5*oldDeltaProp
-        }
+        mu <- if (i <= n1) -0.5 * oldDeltaProp else 0.5 * oldDeltaProp
 
-        currentVals[i] <- .truncNormSample(currentBounds[["under"]], currentBounds[["upper"]], mu=oldDeltaProp, sd=1)
+        currentVals[i] <- .truncNormSample(currentBounds[["under"]], currentBounds[["upper"]], mu=mu, sd=1)
 
       }
 

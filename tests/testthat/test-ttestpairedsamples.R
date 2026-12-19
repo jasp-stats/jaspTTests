@@ -264,3 +264,39 @@ test_that("Paired plot helpers accept one observed value in a measure", {
   expect_equal(bar$data$dependent, c(12, 14))
   expect_true(all(is.na(bar$data$ciLower) & is.na(bar$data$ciUpper)))
 })
+
+test_that("Paired Wilcoxon with zero differences keeps W, z, and rank-biserial consistent for n < 50", {
+  # On R >= 4.6, stats::wilcox.test() uses Pratt zero-handling for n < 50 (inflating W above
+  # maxw = nd*(nd+1)/2), which produced r_rb = +2.806 (> 1) and atanh(r_rb) = NaN.
+  diffs <- c(rep(0, 14), 1:30)
+  dataset <- data.frame(a = 10 + diffs, b = rep(10, length(diffs)))
+  options <- initTTestOptions("TTestPairedSamples")
+  options$pairs <- list(c("a", "b"))
+  options$student <- FALSE
+  options$wilcoxon <- TRUE
+  options$meanDifference <- TRUE
+  options$meanDifferenceCi <- TRUE
+  options$effectSize <- TRUE
+  options$effectSizeCi <- TRUE
+  results <- jaspTools::runAnalysis("TTestPairedSamples", dataset, options)
+  row <- results[["results"]][["ttest"]][["data"]][[1L]]
+  nd <- 30
+  maxw <- nd * (nd + 1) / 2
+  expectedZ <- (maxw - nd * (nd + 1) / 4) / sqrt(nd * (nd + 1) * (2 * nd + 1) / 24)
+  expect_equal(row[["W"]], maxw)
+  expect_equal(row[["d"]], 1.0, tolerance = 1e-12)
+  expect_equal(row[["zstat"]], expectedZ, tolerance = 1e-10)
+  # Hodges-Lehmann location estimate & CI must also use the non-zero differences (matching R < 4.6)
+  expect_equal(row[["md"]], 15.5, tolerance = 1e-12)
+  expect_equal(row[["lowerCIlocationParameter"]], 12.0, tolerance = 1e-12)
+  expect_equal(row[["upperCIlocationParameter"]], 19.0, tolerance = 1e-12)
+
+  # Mixed-sign differences with zeros: r_rb and its 95% CI must stay strictly finite inside [-1, 1]
+  diffsMixed <- c(rep(0, 12), -5:-1, 1:15)
+  datasetMixed <- data.frame(a = 10 + diffsMixed, b = rep(10, length(diffsMixed)))
+  resultsMixed <- jaspTools::runAnalysis("TTestPairedSamples", datasetMixed, options)
+  rowMixed <- resultsMixed[["results"]][["ttest"]][["data"]][[1L]]
+  expect_true(is.finite(rowMixed[["d"]]) && abs(rowMixed[["d"]]) <= 1)
+  expect_true(is.finite(rowMixed[["lowerCIeffectSize"]]) && rowMixed[["lowerCIeffectSize"]] >= -1)
+  expect_true(is.finite(rowMixed[["upperCIeffectSize"]]) && rowMixed[["upperCIeffectSize"]] <= 1)
+})
