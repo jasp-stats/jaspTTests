@@ -7,7 +7,7 @@ on:
   pull_request:
     # Triggers when a PR is opened, updated, or marked ready for review
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['**.R', '**.qml', '**.js', 'tests/**', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win']
+    paths: ['**.R', '**.qml', '**.js', 'tests/**', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', '**.yml']
 
 jobs:
   coverage:
