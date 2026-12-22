@@ -22,7 +22,7 @@ name: unit-tests
 jobs:
 
   unit-tests:
-    uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@r-4.6.2-jags-5
+    uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@v2
     with:
       needs_JAGS: false
 
