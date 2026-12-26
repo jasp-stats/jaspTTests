@@ -65,6 +65,7 @@
 #' @param zTestSd, The standard deviation applied in the Z test. Set to 1 by default, which can be changed by the user.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 TTestOneSample <- function(
           data = NULL,
           version = "1",
