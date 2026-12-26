@@ -354,10 +354,16 @@ ttestIndependentMainTableRow <- function(variable, dataset, test, testStat, effS
 
     #compute effect size SE
     j <- exp(logCorrection)
-    ni <- ifelse(effSize == "glass", ns[2], ns)
 
-    effectSizeVar <- as.numeric(j)^2 * (sum(ns)/prod(ns) + (as.numeric(d)^2 / (2*sum(ni))))
-    #Introduction to Meta-Analysis. Michael Borenstein, L. V. Hedges, J. P. T. Higgins and H. R. Rothstein (2009). Chapter 4, equation (4.20/4.24).
+    if (effSize == "glass") {
+      # does not assume equal variances; Bonett (2008), Psychological Methods, 13(2), 99-109.
+      effectSizeVar <- as.numeric(1 / (ns[2] - 1) + sds[1]^2 / (sds[2]^2 * (ns[1] - 1)) + as.numeric(d)^2 / (2 * (ns[2] - 1)))
+    } else {
+      #Introduction to Meta-Analysis. Michael Borenstein, L. V. Hedges, J. P. T. Higgins and H. R. Rothstein (2009). Chapter 4, equation (4.20/4.24).
+      # Equation 4.24 multiplies the variance of the uncorrected d by j^2; for Hedges' g, d holds the corrected value.
+      dUncorrected  <- as.numeric(d) / as.numeric(j)
+      effectSizeVar <- as.numeric(j)^2 * (sum(ns)/prod(ns) + (dUncorrected^2 / (2*sum(ns))))
+    }
     effectSizeSe <- sqrt(effectSizeVar)
 
     confIntEffSize <- c(0,0)
@@ -366,10 +372,17 @@ ttestIndependentMainTableRow <- function(variable, dataset, test, testStat, effS
       # From MBESS package by Ken Kelley, v4.6
       dfEffSize  <-  ifelse(effSize == "glass", ns[2] - 1, df)
       alphaLevel <- ifelse(direction == "two.sided", 1 - (ciEffSize + 1) / 2, 1 - ciEffSize)
-      confIntEffSize <- .confidenceLimitsEffectSizes(ncp = d * sqrt((prod(ns)) / (sum(ns))),
+      ncpFactor <- sqrt((prod(ns)) / (sum(ns)))
+      ciFactor  <- sqrt((sum(ns)) / (prod(ns)))
+      if (effSize == "glass") {
+        # does not assume equal variances; Algina, Keselman & Penfield (2006), JMASM, 5(1), 2-13.
+        ciFactor  <- as.numeric(sqrt(1 / ns[2] + sds[1]^2 / (ns[1] * sds[2]^2)))
+        ncpFactor <- 1 / ciFactor
+      }
+      confIntEffSize <- .confidenceLimitsEffectSizes(ncp = d * ncpFactor,
                                                      df = dfEffSize, alpha.lower = alphaLevel,
                                                      alpha.upper = alphaLevel)[c(1, 3)]
-      confIntEffSize <- unlist(confIntEffSize) * sqrt((sum(ns)) / (prod(ns)))
+      confIntEffSize <- unlist(confIntEffSize) * ciFactor
 
       if (direction == "greater")
         confIntEffSize[2] <- Inf
