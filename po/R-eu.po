@@ -2,8 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.95.0\n"
 "POT-Creation-Date: 2026-12-05 02:35\n"
-"PO-Revision-Date: 2025-12-23 10:38+0000\n"
-"Last-Translator: Jose Ramon Rueda <joseramon.rueda@ehu.eus>\n"
+"PO-Revision-Date: 2026-12-22 22:51+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/jasp/jaspttests-r/"
 "eu/>\n"
 "Language: eu\n"
@@ -11,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Assumption Checks"
 msgstr "Suposizioen Egiaztapenak"
@@ -39,7 +40,7 @@ msgid "Variables %1$s and %2$s are the same!"
 msgstr "%1$s eta %2$s aldagaiak berdinak dira!"
 
 msgid "Descriptives Plots"
-msgstr "Deskribapen grafikoak"
+msgstr "Grafiko Deskriptiboak"
 
 msgid "Bar Plots"
 msgstr "Barra grafikoak"
@@ -57,12 +58,11 @@ msgid "SD"
 msgstr "DE"
 
 msgid "SE"
-msgstr "SE"
+msgstr "EE"
 
 msgid "Coefficient of variation"
 msgstr "Aldakortasun koefizientea"
 
-#, fuzzy
 msgid "%.0f%% Credible Interval"
 msgstr "%.0f%% Tarte sinesgarria"
 
@@ -100,6 +100,8 @@ msgstr ""
 
 msgid "Credible intervals are unavailable for measures with zero variance."
 msgstr ""
+"Bariantza nulua duten neurketetarako, ez daude tarte sinesgarriak "
+"eskuragarri."
 
 msgid "Expected numeric or character rscale but got %s."
 msgstr "Zenbakizko edo karaktereko rskala espero zen, baina %s lortu da."
@@ -232,7 +234,7 @@ msgstr ""
 "bestekoa %s-tik desberdina dela."
 
 msgid "No complete pairs are available."
-msgstr ""
+msgstr "Ez dago bikote osorik eskuragarri."
 
 msgid "Bayesian Paired Samples T-Test"
 msgstr "Lagin parekatuen Bayesiar T-testa"
@@ -377,7 +379,7 @@ msgstr ""
 "taldea baino %2$s dela."
 
 msgid "Group 1: %1$s, Group 2: %2$s."
-msgstr ""
+msgstr "1. taldea: %1$s, 2. taldea: %2$s."
 
 msgid ""
 "Brown-Forsythe test is significant (p < .05), suggesting a violation of the "
@@ -526,7 +528,7 @@ msgid "Cohen's d corrected for correlation between observations."
 msgstr "Cohen-en d behaketen arteko korrelaziorako zuzendua."
 
 msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
-msgstr ""
+msgstr "Shapiro-Wilk probak 3 eta 5000 artean bikote oso eskatzen ditu."
 
 msgid ""
 "For all tests, the alternative hypothesis specifies that Measure 1 is less "
@@ -572,4 +574,5 @@ msgstr ""
 
 msgid "The following pair is duplicated: %s"
 msgid_plural "The following pairs are duplicated: %s"
-msgstr[0] ""
+msgstr[0] "Ondorengo bikotea bikoiztuta dago: %s"
+msgstr[1] "Ondorengo bikoteak bikoiztuta daude: %s"

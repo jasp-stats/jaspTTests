@@ -1,0 +1,503 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspTTests 0.96.5\n"
+"POT-Creation-Date: 2026-12-05 02:35\n"
+"PO-Revision-Date: 2026-12-22 22:51+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/jaspttests-"
+"r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "Assumption Checks"
+msgstr "Eelduste kontroll"
+
+msgid "Descriptives"
+msgstr "Kirjeldav statistika"
+
+msgid "Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-value,the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e <em>p</em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & Berger, 2001)."
+msgstr ""
+"Vovk-Sellke maksimaalne <em>p</em>-suhe: kahepoolse <em>p</em>-väärtuse "
+"põhjal on suurimad võimalikud šansid H%1$s kasuks võrreldes H%2$s-ga 1/(-e "
+"<em>p</em> log(<em>p</em>)), kui <em>p</em> %3$s 0,37 (Sellke, Bayarri ja "
+"Berger, 2001)."
+
+msgid "Q-Q Plots"
+msgstr "Q-Q graafikud"
+
+msgid "Please provide another variable."
+msgstr "Määrake teine tunnus."
+
+msgid "Variables %1$s and %2$s are the same!"
+msgstr "Tunnused %1$s ja %2$s on samad!"
+
+msgid "Descriptives Plots"
+msgstr "Kirjeldavad graafikud"
+
+msgid "Bar Plots"
+msgstr "Tulpdiagrammid"
+
+msgid "Group"
+msgstr "Rühm"
+
+msgid "N"
+msgstr "N"
+
+msgid "Mean"
+msgstr "Keskmine"
+
+msgid "SD"
+msgstr "SD"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "Coefficient of variation"
+msgstr "Variatsioonikordaja"
+
+msgid "%.0f%% Credible Interval"
+msgstr "%.0f%% usutavusvahemik"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "Inferential Plots"
+msgstr "Järeldavad graafikud"
+
+msgid "Prior and Posterior"
+msgstr "Eel- ja järeljaotus"
+
+msgid "Bayes Factor Robustness Check"
+msgstr "Bayesi faktori robustsuse kontroll"
+
+msgid "Sequential Analysis"
+msgstr "Sekventsiaalanalüüs"
+
+msgid "Bayes factor robustness check plot currently not supported for informed prior."
+msgstr ""
+"Bayesi faktori robustsuse kontrolli graafik ei ole informatiivse eeljaotuse "
+"korral praegu toetatud."
+
+msgid "Sequential analysis robustness check plot currently not supported for informed prior."
+msgstr ""
+"Sekventsiaalanalüüsi robustsuse kontrolli graafik ei ole informatiivse "
+"eeljaotuse korral praegu toetatud."
+
+msgid "Credible intervals are unavailable for measures with zero variance."
+msgstr ""
+"Usutavusvahemikud pole saadaval mõõtmiste puhul, mille dispersioon on null."
+
+msgid "Expected numeric or character rscale but got %s."
+msgstr "Oodati arvulist või tekstilist rscale'i väärtust, kuid saadi %s."
+
+msgid "Running robustness check %1$d / %2$d"
+msgstr "Robustsuse kontroll: %1$d / %2$d"
+
+msgid "max BF%s"
+msgstr "max BF%s"
+
+msgid "user prior"
+msgstr "kasutaja eeljaotus"
+
+msgid "wide prior"
+msgstr "lai eeljaotus"
+
+msgid "ultrawide prior"
+msgstr "ülilai eeljaotus"
+
+msgid "BF%s"
+msgstr "BF%s"
+
+msgid "%1$s at r==%2$s"
+msgstr "%1$s, kui r==%2$s"
+
+msgid "Some Bayes factors were infinite"
+msgstr "Mõned Bayesi faktorid olid lõpmatud"
+
+msgid "Cauchy prior width"
+msgstr "Cauchy eeljaotuse laius"
+
+msgid "Running sequential analysis %1$d / %2$d"
+msgstr "Sekventsiaalanalüüs: %1$d / %2$d"
+
+msgid "n"
+msgstr "n"
+
+msgid "Posterior"
+msgstr "Järeljaotus"
+
+msgid "Prior"
+msgstr "Eeljaotus"
+
+msgid "%s%% CI:"
+msgstr "%s%% CI:"
+
+msgid "Effect size"
+msgstr "Efekti suurus"
+
+msgid "Raincloud Plots"
+msgstr "Vihmapilvediagrammid"
+
+msgid "Raincloud Difference Plots"
+msgstr "Erinevuste vihmapilvediagrammid"
+
+msgid "Bayes factor could not be calculated"
+msgstr "Bayesi faktorit ei õnnestunud arvutada"
+
+msgid "Bayes factor is infinite"
+msgstr "Bayesi faktor on lõpmatu"
+
+msgid "The Bayes factor is too small"
+msgstr "Bayesi faktor on liiga väike"
+
+msgid "t-value is large. A Savage-Dickey approximation was used to compute the Bayes factor but no error estimate can be given."
+msgstr ""
+"t-väärtus on suur. Bayesi faktori arvutamiseks kasutati Savage-Dickey "
+"lähendit, kuid vea hinnangut ei saa anda."
+
+msgid "No error estimate is available for normal priors."
+msgstr "Normaaljaotusega eeljaotuste korral pole vea hinnang saadaval."
+
+msgid "Bayesian Mann-Whitney U Test"
+msgstr "Bayesi Mann-Whitney U-test"
+
+msgid "Bayesian Independent Samples T-Test"
+msgstr "Bayesi sõltumatute valimite t-test"
+
+msgid "Result based on data augmentation algorithm with 5 chains of %.0f iterations."
+msgstr ""
+"Tulemus põhineb andmete täiendamise algoritmil 5 ahelaga, igas %.0f "
+"iteratsiooni."
+
+msgid "error %%"
+msgstr "viga %%"
+
+msgid "For all tests, the alternative hypothesis specifies that the location of group <em>%1$s</em> is greater than the location of group <em>%2$s</em>."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et rühma <em>%1$s</em> "
+"asukoht on suurem kui rühma <em>%2$s</em> asukoht."
+
+msgid "For all tests, the alternative hypothesis specifies that the location of group <em>%1$s</em> is smaller than the location of group <em>%2$s</em>."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et rühma <em>%1$s</em> "
+"asukoht on väiksem kui rühma <em>%2$s</em> asukoht."
+
+msgid "Bayesian Wilcoxon Signed-Rank Test"
+msgstr "Bayesi Wilcoxoni astakmärgitest"
+
+msgid "Bayesian One Sample T-Test"
+msgstr "Bayesi ühe valimi t-test"
+
+msgid "For all tests, the alternative hypothesis specifies that the population mean is greater than %s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et üldkogumi keskmine on "
+"suurem kui %s."
+
+msgid "For all tests, the alternative hypothesis specifies that the population mean is less than %s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et üldkogumi keskmine on "
+"väiksem kui %s."
+
+msgid "For all tests, the alternative hypothesis specifies that the population mean differs from %s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et üldkogumi keskmine ei "
+"võrdu väärtusega %s."
+
+msgid "No complete pairs are available."
+msgstr "Täielikke paare pole saadaval."
+
+msgid "Bayesian Paired Samples T-Test"
+msgstr "Bayesi paarisvalimite t-test"
+
+msgid "Measure 1"
+msgstr "Mõõtmine 1"
+
+msgid "Measure 2"
+msgstr "Mõõtmine 2"
+
+msgid "Independent Samples T-Test"
+msgstr "Sõltumatute valimite t-test"
+
+msgid "Mann-Whitney U test."
+msgstr "Mann-Whitney U-test."
+
+msgid "U"
+msgstr "U"
+
+msgid "Welch's t-test."
+msgstr "Welchi t-test."
+
+msgid "t"
+msgstr "t"
+
+msgid "Student's t-test."
+msgstr "Studenti t-test."
+
+msgid "Statistic"
+msgstr "Statistik"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "df"
+msgstr "df"
+
+msgid "p"
+msgstr "p"
+
+msgid "Cohen's d"
+msgstr "Coheni d"
+
+msgid "Glass' delta"
+msgstr "Glassi delta"
+
+msgid "Hedges' g"
+msgstr "Hedgesi g"
+
+msgid "Mean Difference"
+msgstr "Keskmiste erinevus"
+
+msgid "Hodges-Lehmann Estimate"
+msgstr "Hodges-Lehmanni hinnang"
+
+msgid "Rank-Biserial Correlation"
+msgstr "Astakbiseriaalne korrelatsioon"
+
+msgid "Location Parameter"
+msgstr "Asukohaparameeter"
+
+msgid "Effect Size"
+msgstr "Efekti suurus"
+
+msgid "Student t-test and Welch t-test"
+msgstr "Studenti t-test ja Welchi t-test"
+
+msgid "Student t-test"
+msgstr "Studenti t-test"
+
+msgid "Welch t-test"
+msgstr "Welchi t-test"
+
+msgid "SE Difference"
+msgstr "Erinevuse SE"
+
+msgid "For the %s, location parameter is given by mean difference. For the Mann-Whitney test, location parameter is given by the Hodges-Lehmann estimate."
+msgstr ""
+"%s: asukohaparameetriks on keskmiste erinevus. Mann-Whitney testi korral on "
+"asukohaparameetriks Hodges-Lehmanni hinnang."
+
+msgid "%1$s%% CI for %2$s"
+msgstr "%2$s: %1$s%% CI"
+
+msgid "SE %1$s"
+msgstr "%1$s: SE"
+
+msgid "For the Mann-Whitney test, effect size is given by the rank biserial correlation."
+msgstr ""
+"Mann-Whitney testi korral on efekti suuruseks astakbiseriaalne korrelatsioon."
+
+msgid "For the %1$s, effect size is given by %2$s."
+msgstr "%1$s: efekti suuruseks on %2$s."
+
+msgid "Test of Normality (Shapiro-Wilk)"
+msgstr "Normaalsustest (Shapiro-Wilk)"
+
+msgid "Residuals"
+msgstr "Jäägid"
+
+msgid "W"
+msgstr "W"
+
+msgid "Significant results suggest a deviation from normality."
+msgstr "Olulised tulemused viitavad erinevusele normaaljaotusest."
+
+msgid "Brown-Forsythe"
+msgstr "Brown-Forsythe"
+
+msgid "Levene's"
+msgstr "Levene'i"
+
+msgid "Test of Equality of Variances (%1$s)"
+msgstr "Dispersioonide võrdsuse test (%1$s)"
+
+msgid "F"
+msgstr "F"
+
+msgid "%s<sub>1</sub>"
+msgstr "%s<sub>1</sub>"
+
+msgid "%s<sub>2</sub>"
+msgstr "%s<sub>2</sub>"
+
+msgid "greater"
+msgstr "suurem"
+
+msgid "less"
+msgstr "väiksem"
+
+msgid "For all tests, the alternative hypothesis specifies that group %1$s is %2$s than group %3$s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et rühm %1$s on %2$s kui "
+"rühm %3$s."
+
+msgid "Group 1: %1$s, Group 2: %2$s."
+msgstr "Rühm 1: %1$s, rühm 2: %2$s."
+
+msgid "Brown-Forsythe test is significant (p < .05), suggesting a violation of the equal variance assumption"
+msgstr ""
+"Brown-Forsythe'i test on oluline (p < 0,05), mis viitab võrdsete "
+"dispersioonide eelduse rikkumisele"
+
+msgid "Levene's test is significant (p < .05), suggesting a violation of the equal variance assumption"
+msgstr ""
+"Levene'i test on oluline (p < 0,05), mis viitab võrdsete dispersioonide "
+"eelduse rikkumisele"
+
+msgid "Glass' delta uses the standard deviation of group %1$s of variable %2$s."
+msgstr "Glassi delta kasutab tunnuse %2$s rühma %1$s standardhälvet."
+
+msgid "F-statistic could not be calculated"
+msgstr "F-statistikut ei õnnestunud arvutada"
+
+msgid "Group Descriptives"
+msgstr "Rühmade kirjeldav statistika"
+
+msgid "Mean Rank"
+msgstr "Keskmine astak"
+
+msgid "Sum Rank"
+msgstr "Astakute summa"
+
+msgid "One Sample T-Test"
+msgstr "Ühe valimi t-test"
+
+msgid "Wilcoxon signed-rank test."
+msgstr "Wilcoxoni astakmärgitest."
+
+msgid "V"
+msgstr "V"
+
+msgid "Z test."
+msgstr "Z-test."
+
+msgid "Z"
+msgstr "Z"
+
+msgid "Location Difference"
+msgstr "Asukoha erinevus"
+
+msgid "Student t-test and Z-test"
+msgstr "Studenti t-test ja Z-test"
+
+msgid "Z-test"
+msgstr "Z-test"
+
+msgid "For the %s, location difference estimate is given by the sample mean difference <em>d</em>. For the Wilcoxon test, location difference estimate is given by the Hodges-Lehmann estimate."
+msgstr ""
+"%s: asukoha erinevuse hinnanguks on valimi keskmiste erinevus <em>d</em>. "
+"Wilcoxoni testi korral on asukoha erinevuse hinnanguks Hodges-Lehmanni "
+"hinnang."
+
+msgid "For the Student t-test, effect size is given by Cohen's <em>d</em>."
+msgstr "Studenti t-testi korral on efekti suuruseks Coheni <em>d</em>."
+
+msgid "For the Wilcoxon test, effect size is given by the matched rank biserial correlation."
+msgstr ""
+"Wilcoxoni testi korral on efekti suuruseks paaris-astakbiseriaalne "
+"korrelatsioon."
+
+msgid "For the Z test, effect size is given by Cohen's <em>d</em> (based on the provided population standard deviation)."
+msgstr ""
+"Z-testi korral on efekti suuruseks Coheni <em>d</em> (antud üldkogumi "
+"standardhälbe põhjal)."
+
+msgid "greater than"
+msgstr "suurem kui"
+
+msgid "less than"
+msgstr "väiksem kui"
+
+msgid "different from"
+msgstr "erinev väärtusest"
+
+msgid "For the %1$s, the alternative hypothesis specifies that the mean is %2$s %3$s."
+msgstr "%1$s: alternatiivne hüpotees väidab, et keskmine on %2$s %3$s."
+
+msgid "For the Wilcoxon test, the alternative hypothesis specifies that the median is %1$s %2$s."
+msgstr ""
+"Wilcoxoni testi puhul väidab alternatiivne hüpotees, et mediaan on %1$s %2$s."
+
+msgid "CI could not be computed for effect size, due to low sample size and/or extreme effect size."
+msgstr ""
+"Efekti suuruse CI-d ei õnnestunud väikese valimi mahu ja/või äärmusliku "
+"efekti suuruse tõttu arvutada."
+
+msgid "Sample size too small for desired confidence level. Using %.1f%% instead"
+msgstr ""
+"Valimi maht on soovitud usaldusnivoo jaoks liiga väike. Selle asemel "
+"kasutatakse %.1f%%"
+
+msgid "Paired Samples T-Test"
+msgstr "Paarisvalimite t-test"
+
+msgid "z"
+msgstr "z"
+
+msgid "For the Student t-test, location parameter is given by mean difference <em>d</em>. For the Wilcoxon test, location parameter is given by the Hodges-Lehmann estimate."
+msgstr ""
+"Studenti t-testi korral on asukohaparameetriks keskmiste erinevus <em>d</em>"
+". Wilcoxoni testi korral on asukohaparameetriks Hodges-Lehmanni hinnang."
+
+msgid "For the Student t-test, effect size is given by Cohen's <em>d</em>. For the Wilcoxon test, effect size is given by the matched rank biserial correlation."
+msgstr ""
+"Studenti t-testi korral on efekti suuruseks Coheni <em>d</em>. Wilcoxoni "
+"testi korral on efekti suuruseks paaris-astakbiseriaalne korrelatsioon."
+
+msgid "Cohen's d corrected for correlation between observations."
+msgstr ""
+"Coheni d, mida on korrigeeritud vaatlustevahelise korrelatsiooni suhtes."
+
+msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
+msgstr "Shapiro-Wilki test nõuab 3 kuni 5000 täielikku paari."
+
+msgid "For all tests, the alternative hypothesis specifies that Measure 1 is less than Measure 2."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et Mõõtmine 1 on väiksem "
+"kui Mõõtmine 2."
+
+msgid "For all tests, the alternative hypothesis specifies that Measure 1 is greater than Measure 2."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et Mõõtmine 1 on suurem "
+"kui Mõõtmine 2."
+
+msgid "For all tests, the alternative hypothesis specifies that %1$s is less than %2$s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et %1$s on väiksem kui "
+"%2$s."
+
+msgid "For all tests, the alternative hypothesis specifies that %1$s is greater than %2$s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et %1$s on suurem kui "
+"%2$s."
+
+msgid "For all tests, the alternative hypothesis specifies that Measure 1 is less than Measure 2. For example, %1$s is less than %2$s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et Mõõtmine 1 on väiksem "
+"kui Mõõtmine 2. Näiteks %1$s on väiksem kui %2$s."
+
+msgid "For all tests, the alternative hypothesis specifies that Measure 1 is greater than Measure 2. For example, %1$s is greater than %2$s."
+msgstr ""
+"Kõigi testide puhul väidab alternatiivne hüpotees, et Mõõtmine 1 on suurem "
+"kui Mõõtmine 2. Näiteks %1$s on suurem kui %2$s."
+
+msgid "The following pair is duplicated: %s"
+msgid_plural "The following pairs are duplicated: %s"
+msgstr[0] "Järgmine paar kordub: %s"
+msgstr[1] "Järgmised paarid korduvad: %s"
