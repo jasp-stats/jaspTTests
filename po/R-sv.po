@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.96.5.1\n"
 "POT-Creation-Date: 2026-12-26 02:35\n"
-"PO-Revision-Date: 2026-12-30 18:21+0000\n"
+"PO-Revision-Date: 2026-12-30 18:22+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspttests-"
@@ -15,429 +15,482 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Assumption Checks"
-msgstr ""
+msgstr "Kontroll av antaganden"
 
 msgid "Descriptives"
-msgstr ""
+msgstr "Beskrivande statistik"
 
 msgid "Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-value,the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e <em>p</em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & Berger, 2001)."
 msgstr ""
+"Vovk–Sellkes maximala <em>p</em>-kvot utgår från ett tvåsidigt <em>p</em>-"
+"värde. Det största möjliga oddset till förmån för H%1$s framför H%2$s är 1/(-"
+"e <em>p</em> log(<em>p</em>)) för <em>p</em> %3$s 0,37 (Sellke, Bayarri & "
+"Berger, 2001)."
 
 msgid "Q-Q Plots"
-msgstr ""
+msgstr "Q–Q-diagram"
 
 msgid "Please provide another variable."
-msgstr ""
+msgstr "Ange en annan variabel."
 
 msgid "Variables %1$s and %2$s are the same!"
-msgstr ""
+msgstr "Variablerna %1$s och %2$s är samma variabel!"
 
 msgid "Descriptives Plots"
-msgstr ""
+msgstr "Diagram för beskrivande statistik"
 
 msgid "Bar Plots"
-msgstr ""
+msgstr "Stapeldiagram"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgid "SE"
-msgstr ""
+msgstr "SE"
 
 msgid "Coefficient of variation"
-msgstr ""
+msgstr "Variationskoefficient"
 
 msgid "%.0f%% Credible Interval"
-msgstr ""
+msgstr "%.0f %% trovärdighetsintervall"
 
 msgid "Lower"
-msgstr ""
+msgstr "Nedre"
 
 msgid "Upper"
-msgstr ""
+msgstr "Övre"
 
 msgid "Inferential Plots"
-msgstr ""
+msgstr "Diagram för statistisk inferens"
 
 msgid "Prior and Posterior"
-msgstr ""
+msgstr "Prior- och posteriorfördelning"
 
 msgid "Bayes Factor Robustness Check"
-msgstr ""
+msgstr "Robusthetskontroll av bayesfaktorn"
 
 msgid "Sequential Analysis"
-msgstr ""
+msgstr "Sekventiell analys"
 
 msgid "Bayes factor robustness check plot currently not supported for informed prior."
 msgstr ""
+"Diagram för robusthetskontroll av bayesfaktorn stöds för närvarande inte för "
+"informativa priorfördelningar."
 
 msgid "Sequential analysis robustness check plot currently not supported for informed prior."
 msgstr ""
+"Diagram för robusthetskontroll av den sekventiella analysen stöds för "
+"närvarande inte för informativa priorfördelningar."
 
 msgid "Credible intervals are unavailable for measures with zero variance."
-msgstr ""
+msgstr "Trovärdighetsintervall är inte tillgängliga för mått med nollvarians."
 
 msgid "Expected numeric or character rscale but got %s."
-msgstr ""
+msgstr "rscale förväntades vara ett tal eller en teckensträng men var %s."
 
 msgid "Running robustness check %1$d / %2$d"
-msgstr ""
+msgstr "Kör robusthetskontroll %1$d / %2$d"
 
 msgid "max BF%s"
-msgstr ""
+msgstr "max BF%s"
 
 msgid "user prior"
 msgstr "egen priorfördelning"
 
 msgid "wide prior"
-msgstr ""
+msgstr "bred priorfördelning"
 
 msgid "ultrawide prior"
-msgstr ""
+msgstr "mycket bred priorfördelning"
 
 msgid "BF%s"
 msgstr "BF%s"
 
 msgid "%1$s at r==%2$s"
-msgstr ""
+msgstr "%1$s vid r==%2$s"
 
 msgid "Some Bayes factors were infinite"
 msgstr "Vissa bayesfaktorer var oändliga"
 
 msgid "Cauchy prior width"
-msgstr ""
+msgstr "Bredd för Cauchy-priorfördelningen"
 
 msgid "Running sequential analysis %1$d / %2$d"
-msgstr ""
+msgstr "Kör sekventiell analys %1$d / %2$d"
 
 msgid "n"
-msgstr ""
+msgstr "n"
 
 msgid "Posterior"
-msgstr ""
+msgstr "Posteriorfördelning"
 
 msgid "Prior"
-msgstr ""
+msgstr "Priorfördelning"
 
 msgid "%s%% CI:"
-msgstr ""
+msgstr "%s %% CrI:"
 
 msgid "Effect size"
-msgstr ""
+msgstr "Effektstorlek"
 
 msgid "Raincloud Plots"
-msgstr ""
+msgstr "Regnmolnsdiagram"
 
 msgid "Raincloud Difference Plots"
-msgstr ""
+msgstr "Regnmolnsdiagram över skillnader"
 
 msgid "Bayes factor could not be calculated"
-msgstr ""
+msgstr "Bayesfaktorn kunde inte beräknas"
 
 msgid "Bayes factor is infinite"
-msgstr ""
+msgstr "Bayesfaktorn är oändlig"
 
 msgid "The Bayes factor is too small"
-msgstr ""
+msgstr "Bayesfaktorn är för liten"
 
 msgid "t-value is large. A Savage-Dickey approximation was used to compute the Bayes factor but no error estimate can be given."
 msgstr ""
+"t-värdet är stort. En Savage–Dickey-approximation användes för att beräkna "
+"bayesfaktorn men ingen felskattning kan anges."
 
 msgid "No error estimate is available for normal priors."
 msgstr ""
+"Ingen felskattning är tillgänglig för normalfördelade priorfördelningar."
 
 msgid "Bayesian Mann-Whitney U Test"
-msgstr ""
+msgstr "Bayesianskt U-test enligt Mann–Whitney"
 
 msgid "Bayesian Independent Samples T-Test"
-msgstr ""
+msgstr "Bayesianskt t-test för oberoende stickprov"
 
 msgid "Result based on data augmentation algorithm with 5 chains of %.0f iterations."
 msgstr ""
+"Resultatet bygger på en algoritm för dataaugmentering med 5 kedjor om %.0f "
+"iterationer."
 
 msgid "error %%"
-msgstr ""
+msgstr "fel %%"
 
 msgid "For all tests, the alternative hypothesis specifies that the location of group <em>%1$s</em> is greater than the location of group <em>%2$s</em>."
 msgstr ""
+"För alla test anger alternativhypotesen att lägesparametern för grupp <em>"
+"%1$s</em> är större än lägesparametern för grupp <em>%2$s</em>."
 
 msgid "For all tests, the alternative hypothesis specifies that the location of group <em>%1$s</em> is smaller than the location of group <em>%2$s</em>."
 msgstr ""
+"För alla test anger alternativhypotesen att lägesparametern för grupp <em>"
+"%1$s</em> är mindre än lägesparametern för grupp <em>%2$s</em>."
 
 msgid "Bayesian Wilcoxon Signed-Rank Test"
-msgstr ""
+msgstr "Bayesianskt teckenrangtest enligt Wilcoxon"
 
 msgid "Bayesian One Sample T-Test"
-msgstr ""
+msgstr "Bayesianskt t-test för ett stickprov"
 
 msgid "For all tests, the alternative hypothesis specifies that the population mean is greater than %s."
 msgstr ""
+"För alla test anger alternativhypotesen att populationsmedelvärdet är större "
+"än %s."
 
 msgid "For all tests, the alternative hypothesis specifies that the population mean is less than %s."
 msgstr ""
+"För alla test anger alternativhypotesen att populationsmedelvärdet är mindre "
+"än %s."
 
 msgid "For all tests, the alternative hypothesis specifies that the population mean differs from %s."
 msgstr ""
+"För alla test anger alternativhypotesen att populationsmedelvärdet skiljer "
+"sig från %s."
 
 msgid "No complete pairs are available."
-msgstr ""
+msgstr "Inga fullständiga par är tillgängliga."
 
 msgid "Bayesian Paired Samples T-Test"
-msgstr ""
+msgstr "Bayesianskt t-test för parade stickprov"
 
 msgid "Measure 1"
-msgstr ""
+msgstr "Mått 1"
 
 msgid "Measure 2"
-msgstr ""
+msgstr "Mått 2"
 
 msgid "Independent Samples T-Test"
-msgstr ""
+msgstr "t-test för oberoende stickprov"
 
 msgid "Mann-Whitney U test."
-msgstr ""
+msgstr "Mann–Whitneys U-test."
 
 msgid "U"
-msgstr ""
+msgstr "U"
 
 msgid "Welch's t-test."
-msgstr ""
+msgstr "Welchs t-test."
 
 msgid "t"
-msgstr ""
+msgstr "t"
 
 msgid "Student's t-test."
-msgstr ""
+msgstr "Students t-test."
 
 msgid "Statistic"
-msgstr ""
+msgstr "Teststorhet"
 
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 msgid "df"
-msgstr ""
+msgstr "fg"
 
 msgid "p"
-msgstr ""
+msgstr "p"
 
 msgid "Cohen's d"
 msgstr "Cohens d"
 
 msgid "Glass' delta"
-msgstr ""
+msgstr "Glass delta"
 
 msgid "Hedges' g"
-msgstr ""
+msgstr "Hedges g"
 
 msgid "Mean Difference"
-msgstr ""
+msgstr "Medelvärdesskillnad"
 
 msgid "Hodges-Lehmann Estimate"
-msgstr ""
+msgstr "Hodges–Lehmann-skattning"
 
 msgid "Rank-Biserial Correlation"
-msgstr ""
+msgstr "Rangbiserial korrelation"
 
 msgid "Location Parameter"
-msgstr ""
+msgstr "Lägesparameter"
 
 msgid "Effect Size"
-msgstr ""
+msgstr "Effektstorlek"
 
 msgid "Student t-test and Welch t-test"
-msgstr ""
+msgstr "Students t-test och Welchs t-test"
 
 msgid "Student t-test"
-msgstr ""
+msgstr "Students t-test"
 
 msgid "Welch t-test"
-msgstr ""
+msgstr "Welchs t-test"
 
 msgid "SE Difference"
-msgstr ""
+msgstr "Standardfel för skillnaden"
 
 msgid "For the %s, location parameter is given by mean difference. For the Mann-Whitney test, location parameter is given by the Hodges-Lehmann estimate."
 msgstr ""
+"För %s ges lägesparametern av medelvärdesskillnaden. För Mann–Whitneys test "
+"ges lägesparametern av Hodges–Lehmann-skattningen."
 
 msgid "%1$s%% CI for %2$s"
-msgstr ""
+msgstr "%1$s %% KI för %2$s"
 
 msgid "SE %1$s"
-msgstr ""
+msgstr "Standardfel för %1$s"
 
 msgid "For the Mann-Whitney test, effect size is given by the rank biserial correlation."
 msgstr ""
+"För Mann–Whitneys test ges effektstorleken av den rangbiseriala "
+"korrelationen."
 
 msgid "For the %1$s, effect size is given by %2$s."
-msgstr ""
+msgstr "För %1$s ges effektstorleken av %2$s."
 
 msgid "Test of Normality (Shapiro-Wilk)"
-msgstr ""
+msgstr "Normalitetstest (Shapiro–Wilk)"
 
 msgid "Residuals"
-msgstr ""
+msgstr "Residualer"
 
 msgid "W"
-msgstr ""
+msgstr "W"
 
 msgid "Significant results suggest a deviation from normality."
-msgstr ""
+msgstr "Signifikanta resultat tyder på en avvikelse från normalfördelning."
 
 msgid "Brown-Forsythe"
-msgstr ""
+msgstr "Brown–Forsythe"
 
 msgid "Levene's"
-msgstr ""
+msgstr "Levenes"
 
 msgid "Test of Equality of Variances (%1$s)"
-msgstr ""
+msgstr "Test av lika varianser (%1$s)"
 
 msgid "F"
-msgstr ""
+msgstr "F"
 
 msgid "%s<sub>1</sub>"
-msgstr ""
+msgstr "%s<sub>1</sub>"
 
 msgid "%s<sub>2</sub>"
-msgstr ""
+msgstr "%s<sub>2</sub>"
 
 msgid "greater"
-msgstr ""
+msgstr "större"
 
 msgid "less"
-msgstr ""
+msgstr "mindre"
 
 msgid "For all tests, the alternative hypothesis specifies that group %1$s is %2$s than group %3$s."
 msgstr ""
+"För alla test anger alternativhypotesen att grupp %1$s är %2$s än grupp %3$s."
 
 msgid "Group 1: %1$s, Group 2: %2$s."
-msgstr ""
+msgstr "Grupp 1: %1$s, grupp 2: %2$s."
 
 msgid "Brown-Forsythe test is significant (p < .05), suggesting a violation of the equal variance assumption"
 msgstr ""
+"Brown–Forsythes test är signifikant (p < 0,05), vilket tyder på att "
+"antagandet om lika varianser inte är uppfyllt"
 
 msgid "Levene's test is significant (p < .05), suggesting a violation of the equal variance assumption"
 msgstr ""
+"Levenes test är signifikant (p < 0,05), vilket tyder på att antagandet om "
+"lika varianser inte är uppfyllt"
 
 msgid "Glass' delta uses the standard deviation of group %1$s of variable %2$s."
 msgstr ""
+"Glass delta använder standardavvikelsen för grupp %1$s av variabeln %2$s."
 
 msgid "F-statistic could not be calculated"
-msgstr ""
+msgstr "F-värdet kunde inte beräknas"
 
 msgid "Group Descriptives"
-msgstr ""
+msgstr "Beskrivande statistik per grupp"
 
 msgid "Mean Rank"
-msgstr ""
+msgstr "Medelrang"
 
 msgid "Sum Rank"
-msgstr ""
+msgstr "Rangsumma"
 
 msgid "One Sample T-Test"
-msgstr ""
+msgstr "t-test för ett stickprov"
 
 msgid "Wilcoxon signed-rank test."
-msgstr ""
+msgstr "Wilcoxons teckenrangtest."
 
 msgid "V"
-msgstr ""
+msgstr "V"
 
 msgid "Z test."
-msgstr ""
+msgstr "z-test."
 
 msgid "Z"
-msgstr ""
+msgstr "Z"
 
 msgid "Location Difference"
-msgstr ""
+msgstr "Lägesskillnad"
 
 msgid "Student t-test and Z-test"
-msgstr ""
+msgstr "Students t-test och z-test"
 
 msgid "Z-test"
-msgstr ""
+msgstr "z-test"
 
 msgid "For the %s, location difference estimate is given by the sample mean difference <em>d</em>. For the Wilcoxon test, location difference estimate is given by the Hodges-Lehmann estimate."
 msgstr ""
+"För %s ges skattningen av lägesskillnaden av stickprovets "
+"medelvärdesskillnad <em>d</em>. För Wilcoxons test ges skattningen av "
+"lägesskillnaden av Hodges–Lehmann-skattningen."
 
 msgid "For the Student t-test, effect size is given by Cohen's <em>d</em>."
-msgstr ""
+msgstr "För Students t-test ges effektstorleken av Cohens <em>d</em>."
 
 msgid "For the Wilcoxon test, effect size is given by the matched rank biserial correlation."
 msgstr ""
+"För Wilcoxons test ges effektstorleken av den rangbiseriala korrelationen "
+"för parade observationer."
 
 msgid "For the Z test, effect size is given by Cohen's <em>d</em> (based on the provided population standard deviation)."
 msgstr ""
+"För z-testet ges effektstorleken av Cohens <em>d</em> (baserat på den "
+"angivna populationsstandardavvikelsen)."
 
 msgid "greater than"
-msgstr ""
+msgstr "större än"
 
 msgid "less than"
-msgstr ""
+msgstr "mindre än"
 
 msgid "different from"
-msgstr ""
+msgstr "inte lika med"
 
 msgid "For the %1$s, the alternative hypothesis specifies that the mean is %2$s %3$s."
-msgstr ""
+msgstr "För %1$s anger alternativhypotesen att medelvärdet är %2$s %3$s."
 
 msgid "For the Wilcoxon test, the alternative hypothesis specifies that the median is %1$s %2$s."
-msgstr ""
+msgstr "För Wilcoxons test anger alternativhypotesen att medianen är %1$s %2$s."
 
 msgid "CI could not be computed for effect size, due to low sample size and/or extreme effect size."
 msgstr ""
+"Konfidensintervallet för effektstorleken kunde inte beräknas på grund av "
+"liten stickprovsstorlek och/eller extrem effektstorlek."
 
 msgid "Sample size too small for desired confidence level. Using %.1f%% instead"
 msgstr ""
+"Stickprovsstorleken är för liten för den önskade konfidensnivån. Använder "
+"%.1f %% i stället"
 
 msgid "Paired Samples T-Test"
-msgstr ""
+msgstr "t-test för parade stickprov"
 
 msgid "z"
-msgstr ""
+msgstr "z"
 
 msgid "For the Student t-test, location parameter is given by mean difference <em>d</em>. For the Wilcoxon test, location parameter is given by the Hodges-Lehmann estimate."
 msgstr ""
+"För Students t-test ges lägesparametern av medelvärdesskillnaden <em>d</em>. "
+"För Wilcoxons test ges lägesparametern av Hodges–Lehmann-skattningen."
 
 msgid "For the Student t-test, effect size is given by Cohen's <em>d</em>. For the Wilcoxon test, effect size is given by the matched rank biserial correlation."
 msgstr ""
+"För Students t-test ges effektstorleken av Cohens <em>d</em>. För Wilcoxons "
+"test ges effektstorleken av den rangbiseriala korrelationen för parade "
+"observationer."
 
 msgid "Cohen's d corrected for correlation between observations."
-msgstr ""
+msgstr "Cohens d korrigerat för korrelationen mellan observationerna."
 
 msgid "The Shapiro-Wilk test requires between 3 and 5000 complete pairs."
-msgstr ""
+msgstr "Shapiro–Wilks test kräver mellan 3 och 5000 fullständiga par."
 
 msgid "For all tests, the alternative hypothesis specifies that Measure 1 is less than Measure 2."
-msgstr ""
+msgstr "För alla test anger alternativhypotesen att mått 1 är mindre än mått 2."
 
 msgid "For all tests, the alternative hypothesis specifies that Measure 1 is greater than Measure 2."
-msgstr ""
+msgstr "För alla test anger alternativhypotesen att mått 1 är större än mått 2."
 
 msgid "For all tests, the alternative hypothesis specifies that %1$s is less than %2$s."
-msgstr ""
+msgstr "För alla test anger alternativhypotesen att %1$s är mindre än %2$s."
 
 msgid "For all tests, the alternative hypothesis specifies that %1$s is greater than %2$s."
-msgstr ""
+msgstr "För alla test anger alternativhypotesen att %1$s är större än %2$s."
 
 msgid "For all tests, the alternative hypothesis specifies that Measure 1 is less than Measure 2. For example, %1$s is less than %2$s."
 msgstr ""
+"För alla test anger alternativhypotesen att mått 1 är mindre än mått 2. Till "
+"exempel är %1$s mindre än %2$s."
 
 msgid "For all tests, the alternative hypothesis specifies that Measure 1 is greater than Measure 2. For example, %1$s is greater than %2$s."
 msgstr ""
+"För alla test anger alternativhypotesen att mått 1 är större än mått 2. Till "
+"exempel är %1$s större än %2$s."
 
 msgid "The following pair is duplicated: %s"
 msgid_plural "The following pairs are duplicated: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Följande par är en dubblett: %s"
+msgstr[1] "Följande par är dubbletter: %s"
