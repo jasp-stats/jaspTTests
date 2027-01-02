@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspTTests 0.96.5.1\n"
 "POT-Creation-Date: 2026-12-26 02:35\n"
-"PO-Revision-Date: 2026-12-31 07:26+0000\n"
+"PO-Revision-Date: 2027-01-02 11:38+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspttests-"
@@ -61,7 +61,7 @@ msgid "Coefficient of variation"
 msgstr "Variationskoefficient"
 
 msgid "%.0f%% Credible Interval"
-msgstr "%.0f %% trovärdighetsintervall"
+msgstr "%.0f%% trovärdighetsintervall"
 
 msgid "Lower"
 msgstr "Nedre"
@@ -70,13 +70,13 @@ msgid "Upper"
 msgstr "Övre"
 
 msgid "Inferential Plots"
-msgstr "Diagram för statistisk inferens"
+msgstr "Inferensdiagram"
 
 msgid "Prior and Posterior"
 msgstr "Prior- och posteriorfördelning"
 
 msgid "Bayes Factor Robustness Check"
-msgstr "Robusthetskontroll av bayesfaktorn"
+msgstr "Robusthetskontroll av Bayesfaktorn"
 
 msgid "Sequential Analysis"
 msgstr "Sekventiell analys"
@@ -104,7 +104,7 @@ msgid "max BF%s"
 msgstr "max BF%s"
 
 msgid "user prior"
-msgstr "egen priorfördelning"
+msgstr "användarens priorfördelning"
 
 msgid "wide prior"
 msgstr "bred priorfördelning"
@@ -137,7 +137,7 @@ msgid "Prior"
 msgstr "Prior"
 
 msgid "%s%% CI:"
-msgstr "%s %% CrI:"
+msgstr "%s%% KI:"
 
 msgid "Effect size"
 msgstr "Effektstorlek"
@@ -242,7 +242,7 @@ msgid "Student's t-test."
 msgstr "Students t-test."
 
 msgid "Statistic"
-msgstr "Statistika"
+msgstr "Teststatistika"
 
 msgid "Test"
 msgstr "Test"
